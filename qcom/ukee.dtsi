@@ -329,6 +329,17 @@
 	qcom,silver-mask = <0x0f>;
 };
 
+&firmware {
+	android {
+		compatible = "android,firmware";
+
+		vbmeta {
+			compatible = "android,vbmeta";
+			parts = "vbmeta,boot,system,vendor,dtbo,recovery";
+		};
+	};
+};
+
 &aliases {
 	/delete-property/ i2c0;
 	/delete-property/ i2c1;
