@@ -267,6 +267,16 @@
 	remoteproc-spss@1880000 {
 		status = "disabled";
 	};
+	cache-controller@19200000 {
+		compatible = "qcom,ukee-llcc", "qcom,llcc-v21";
+		reg = <0x19200000 0x80000>, <0x19600000 0x80000>,
+		      <0x19300000 0x80000>, <0x19700000 0x80000>,
+		      <0x19a00000 0x80000>;
+		reg-names = "llcc0_base", "llcc1_base", "llcc2_base",
+			    "llcc3_base", "llcc_broadcast_base";
+		cap-based-alloc-and-pwr-collapse;
+	};
+
 	ssc_sensors: qcom,msm-ssc-sensors {
 		compatible = "qcom,msm-ssc-sensors";
 		status = "ok";
