@@ -328,3 +328,33 @@
 	qcom,prime-mask = <0x70>;
 	qcom,silver-mask = <0x0f>;
 };
+
+&aliases {
+	/delete-property/ i2c0;
+	/delete-property/ i2c1;
+	/delete-property/ i2c2;
+	/delete-property/ i2c3;
+	/delete-property/ i2c4;
+	/delete-property/ i2c5;
+	/delete-property/ i2c6;
+	/delete-property/ i2c8;
+	/delete-property/ i2c9;
+	/delete-property/ i2c10;
+	/delete-property/ i2c11;
+	/delete-property/ i2c12;
+	/delete-property/ i2c13;
+	/delete-property/ i2c14;
+	/delete-property/ i2c15;
+	/delete-property/ i2c16;
+	/delete-property/ i2c17;
+	/delete-property/ i2c18;
+	/delete-property/ i2c19;
+	/delete-property/ i2c20;
+	/delete-property/ i2c21;
+	i2c0 = &qupv3_se5_i2c;
+	i2c1 = &qupv3_se9_i2c;
+	i2c2 = &qupv3_se15_i2c;
+	i2c3 = &qupv3_se16_i2c;
+	i2c4 = &qupv3_se19_i2c;
+	i2c5 = &qupv3_se17_i2c;
+};
