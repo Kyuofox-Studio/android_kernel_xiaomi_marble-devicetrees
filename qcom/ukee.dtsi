@@ -6,6 +6,21 @@
 	qcom,msm-id = <591 0x10000>;
 };
 
+&reserved_memory {
+	/delete-node/ adsp_region@85e00000;
+	/delete-node/ xbl_ramdump_region@80640000;
+
+	adsp_mem: adsp_region@9fd00000 {
+		no-map;
+		reg = <0x0 0x9fd00000 0x0 0x3100000>;
+	};
+
+	xbl_ramdump_mem: xbl_ramdump_region@a6b80000 {
+		no-map;
+		reg = <0x0 0xa6b80000 0x0 0x280000>;
+	};
+};
+
 &msm_gpu {
 	qcom,initial-pwrlevel = <5>;
 
