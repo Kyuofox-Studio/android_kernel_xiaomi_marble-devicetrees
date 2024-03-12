@@ -1,0 +1,6 @@
+#include "xiaomi-sm8475-common.dtsi"
+
+&pm8350b_haptics {
+	qcom,vmax-mv = <1450>;
+	qcom,lra-period-us = <5882>;
+};
