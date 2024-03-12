@@ -1,0 +1,40 @@
+// SPDX-License-Identifier: GPL-2.0-only
+
+#include "xiaomi-sm7475-common.dtsi"
+#include "marble-audio-pinctrl.dtsi"
+#include "audio/marble-amplifiers.dtsi"
+#include "marble-touch.dtsi"
+
+&nxp_eusb2_repeater {
+	qcom,param-override-seq = <0x61 0x08 0x00 0x07>;
+	qcom,param-override-seq-host = <0x62 0x08 0x10 0x07 0x01 0x0a>;
+};
+
+&ufshc_mem {
+	qcom,iommu-dma = "bypass";
+};
+
+&soc {
+	xiaomi_touch {
+		compatible = "xiaomi-touch";
+		status = "okay";
+		touch,name = "xiaomi-touch";
+	};
+};
+
+&soc {
+	fingerprint_goodix: fingerprint_goodix {
+		compatible = "goodix,fingerprint";
+		l6c_vdd-supply = <&L6C>;
+		goodix,gpio-reset = <&tlmm 41 GPIO_ACTIVE_HIGH>;
+		goodix,gpio-irq = <&tlmm 40 GPIO_ACTIVE_HIGH>;
+		status = "okay";
+	};
+
+	xiaomi_fingerprint: xiaomi_fingerprint {
+		compatible = "xiaomi-fingerprint";
+		fingerprint,name = "xiaomi-fingerprint";
+		status = "okay";
+	};
+
+};
