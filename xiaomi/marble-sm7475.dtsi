@@ -4,6 +4,7 @@
 #include "marble-audio-pinctrl.dtsi"
 #include "audio/marble-audio.dtsi"
 #include "audio/marble-amplifiers.dtsi"
+#include "camera/marble-sm7475-camera-sensor.dtsi"
 #include "marble-touch.dtsi"
 
 &nxp_eusb2_repeater {
