@@ -41,6 +41,7 @@
 	dwc3@a600000 {
 		usb-phy = <&eusb2_phy0>, <&usb_nop_phy>;
 		maximum-speed = "high-speed";
+		snps,usb2-gadget-lpm-disable;
 		usb-role-switch;
 	};
 
