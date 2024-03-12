@@ -160,7 +160,7 @@
 		#address-cells = <1>;
 		#size-cells = <0>;
 
-		qcom,pm8008j-regulator {
+		pm8008j_regulators: qcom,pm8008j-regulator {
 			compatible = "qcom,pm8008-regulator";
 			#address-cells = <1>;
 			#size-cells = <0>;
