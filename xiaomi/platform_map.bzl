@@ -1,7 +1,7 @@
 _platform_map = {
     "waipio": {
         "dtb_list": [{"name": "ukee.dtb"}],
-        "dtbo_list": [],
+        "dtbo_list": [{"name": "marble-sm7475-pm8008-overlay.dtbo"}],
     },
 }
 

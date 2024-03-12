@@ -1,0 +1,105 @@
+// SPDX-License-Identifier: GPL-2.0-only
+
+#include <dt-bindings/interrupt-controller/irq.h>
+
+&tlmm {
+	mi_ts_cs_active: mi_ts_cs_active {
+		mux {
+			pins = "gpio19";
+			function = "qup4";
+		};
+
+		config {
+			pins = "gpio19";
+			drive-strength = <16>;
+			bias-pull-up;
+		};
+	};
+
+	mi_ts_cs_suspend: mi_ts_cs_suspend {
+		mux {
+			pins = "gpio19";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio19";
+			drive-strength = <16>;
+			bias-pull-up;
+		};
+	};
+
+};
+
+&qupv3_se4_spi_active {
+    mux {
+        pins = "gpio16", "gpio17", "gpio18";
+        function = "qup4";
+    };
+    config {
+        pins = "gpio16", "gpio17", "gpio18";
+        drive-strength = <6>;
+        bias-disable;
+    };
+};
+
+&qupv3_se4_spi_sleep {
+    mux {
+        pins = "gpio16", "gpio17", "gpio18";
+        function = "gpio";
+    };
+    config {
+        pins = "gpio16", "gpio17", "gpio18";
+        drive-strength = <6>;
+        bias-disable;
+    };
+};
+
+&qupv3_se4_spi {
+	status = "okay";
+	qcom,rt;
+	pinctrl-0 = <&qupv3_se4_spi_active &mi_ts_cs_active>;
+	pinctrl-1 = <&qupv3_se4_spi_sleep &mi_ts_cs_suspend>;
+	m16t-touch@0 {
+		status = "okay";
+		compatible = "goodix,9916r-spi";
+		reg = <0>;
+		spi-max-frequency = <15000000>;
+		interrupt-parent = <&tlmm>;
+		interrupts = <21 0x2008>;
+		pinctrl-names = "pmx_ts_active", "pmx_ts_suspend";
+		pinctrl-0 = <&ts_active>;
+		pinctrl-1 = <&ts_int_suspend &ts_reset_suspend>;
+		iovdd-supply = <&L2C>;
+		avdd-supply = <&L9C>;
+		goodix,iovdd-name = "iovdd";
+		goodix,avdd-name = "avdd";
+		goodix,irq-gpio = <&tlmm 21 0x2008>;
+		goodix,irq-flags = <2>;
+		goodix,reset-gpio = <&tlmm 20 0x00>;
+		goodix,panel-max-x = <1080>;
+		goodix,panel-max-y = <2400>;
+		goodix,panel-max-w = <255>;
+		goodix,panel-max-p = <4096>;
+		goodix,firmware-namea = "goodix_firmware_TM.bin";
+		goodix,firmware-nameb = "goodix_firmware_TM_Second.bin";
+		goodix,config-namea = "goodix_cfg_group_TM.bin";
+		goodix,config-nameb = "goodix_cfg_group_TM_Second.bin";
+		goodix,touch-expert-array = <2 3 2 2
+					     4 3 3 2
+					     3 3 4 2>;
+		goodix,sleep-enable;
+	};
+};
+
+&L2C {
+    regulator-min-microvolt = <1800000>;
+    regulator-max-microvolt = <1800000>;
+    qcom,init-voltage = <1800000>;
+};
+
+&L9C {
+    regulator-min-microvolt = <3224000>;
+    regulator-max-microvolt = <3224000>;
+    qcom,init-voltage = <3224000>;
+};
