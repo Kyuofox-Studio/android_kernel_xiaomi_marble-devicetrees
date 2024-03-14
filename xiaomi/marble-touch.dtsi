@@ -70,6 +70,8 @@
 		pinctrl-names = "pmx_ts_active", "pmx_ts_suspend";
 		pinctrl-0 = <&ts_active>;
 		pinctrl-1 = <&ts_int_suspend &ts_reset_suspend>;
+		panel = <&dsi_m16t_36_02_0a_dsc_vid
+			&dsi_m16t_36_0d_0b_dsc_vid &dsi_r66451_amoled_video>;
 		iovdd-supply = <&L2C>;
 		avdd-supply = <&L9C>;
 		goodix,iovdd-name = "iovdd";

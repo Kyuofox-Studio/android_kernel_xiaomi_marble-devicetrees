@@ -4,6 +4,7 @@
 #include "marble-audio-pinctrl.dtsi"
 #include "audio/marble-audio.dtsi"
 #include "audio/marble-amplifiers.dtsi"
+#include "display/display/marble-display.dtsi"
 #include "camera/marble-sm7475-camera-sensor.dtsi"
 #include "marble-touch.dtsi"
 
@@ -39,4 +40,9 @@
 		status = "okay";
 	};
 
+
+	fingerprint_screen: fingerprint-screen {
+		panel = <&dsi_m16t_36_02_0a_dsc_vid
+			&dsi_m16t_36_0d_0b_dsc_vid &dsi_r66451_amoled_video>;
+	};
 };
