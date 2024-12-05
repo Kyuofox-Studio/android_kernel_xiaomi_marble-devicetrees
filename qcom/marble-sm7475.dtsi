@@ -28,7 +28,7 @@
 &soc {
 	fingerprint_goodix: fingerprint_goodix {
 		compatible = "goodix,fingerprint";
-		l6c_vdd-supply = <&L6C>;
+		vdda-supply = <&L6C>;
 		goodix,gpio-reset = <&tlmm 41 GPIO_ACTIVE_HIGH>;
 		goodix,gpio-irq = <&tlmm 40 GPIO_ACTIVE_HIGH>;
 		status = "okay";
