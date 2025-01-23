@@ -6,6 +6,9 @@
 # Combined dtb target is also generated using the fdt_overlay tool.
 # dtb-y += <base>-<board>.dtb
 
+# The Xiaomi makefile owns the waipio base and overlay list.
+ifneq ($(CONFIG_ARCH_WAIPIO),y)
+
 add-overlays = $(foreach o,$1,$(foreach b,$2,$(eval $(basename $b)-$(basename $o)-dtbs = $b $o) $(basename $b)-$(basename $o).dtb))
 
 # canoe-dtb-y is list of DTBs to install when doing non-overlay build
@@ -1390,6 +1393,8 @@ autogvm-overlays-dtb-$(CONFIG_ARCH_QTI_VM) += \
 dtb-y += $(autogvm-dtb-y)
 
 endif
+endif
+
 endif
 
 always-y        := $(dtb-y)
