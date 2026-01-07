@@ -38,3 +38,7 @@
 			&dsi_m16t_36_0d_0b_dsc_vid &dsi_r66451_amoled_video>;
 	};
 };
+
+&battery_charger {
+	qcom,shutdown-voltage = <3350>;
+};
