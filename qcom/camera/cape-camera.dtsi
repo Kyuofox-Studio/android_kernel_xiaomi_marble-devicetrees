@@ -920,12 +920,14 @@
 	};
 
 	qcom,cam_smmu {
-		compatible = "qcom,msm-cam-smmu", "simple-bus";
+		compatible = "qcom,msm-cam-smmu";
+		#address-cells = <1>;
+		#size-cells = <1>;
 		status = "ok";
 		force_cache_allocs;
 		need_shared_buffer_padding;
 
-		msm_cam_smmu_ife {
+		marble_camera_ife: msm_cam_smmu_ife {
 			compatible = "qcom,msm-cam-smmu-cb";
 			iommus = <&apps_smmu 0x800 0x460>,
 				<&apps_smmu 0x820 0x460>,
@@ -935,7 +937,7 @@
 				<&apps_smmu 0x860 0x460>,
 				<&apps_smmu 0xC40 0x460>,
 				<&apps_smmu 0xC60 0x460>;
-			qcom,iommu-dma-addr-pool = <0x100000 0xffe00000>;
+			memory-region = <&marble_camera_ife_iova>;
 			dma-coherent;
 			cam-smmu-label = "ife", "sfe";
 			multiple-client-devices;
@@ -951,14 +953,19 @@
 					status = "ok";
 				};
 			};
+
+			marble_camera_ife_iova: iova-reservation {
+				iommu-addresses = <&marble_camera_ife 0x0 0x100000>,
+						  <&marble_camera_ife 0xfff00000 0x100000>;
+			};
 		};
 
-		msm_cam_smmu_jpeg {
+		marble_camera_jpeg: msm_cam_smmu_jpeg {
 			compatible = "qcom,msm-cam-smmu-cb";
 			iommus = <&apps_smmu 0x20E0 0x400>,
 				<&apps_smmu 0x24E0 0x400>;
 			cam-smmu-label = "jpeg";
-			qcom,iommu-dma-addr-pool = <0x100000 0xffe00000>;
+			memory-region = <&marble_camera_jpeg_iova>;
 			dma-coherent;
 			jpeg_iova_mem_map: iova-mem-map {
 				/* IO region is approximately 4.0 GB */
@@ -972,9 +979,14 @@
 					status = "ok";
 				};
 			};
+
+			marble_camera_jpeg_iova: iova-reservation {
+				iommu-addresses = <&marble_camera_jpeg 0x0 0x100000>,
+						  <&marble_camera_jpeg 0xfff00000 0x100000>;
+			};
 		};
 
-		msm_cam_smmu_icp {
+		marble_camera_icp: msm_cam_smmu_icp {
 			compatible = "qcom,msm-cam-smmu-cb";
 			iommus = <&apps_smmu 0x2020 0x420>,
 				<&apps_smmu 0x2000 0x420>,
@@ -991,7 +1003,7 @@
 				<&apps_smmu 0x2120 0x420>,
 				<&apps_smmu 0x2520 0x420>;
 			cam-smmu-label = "icp";
-			qcom,iommu-dma-addr-pool = <0x10c00000 0xee300000>;
+			memory-region = <&marble_camera_icp_iova>;
 			iova-region-discard = <0xe0000000 0x800000>;
 			dma-coherent;
 			icp_iova_mem_map: iova-mem-map {
@@ -999,7 +1011,7 @@
 					/* Shared region is ~250MB long */
 					iova-region-name = "shared";
 					iova-region-start = <0x800000>;
-					iova-region-len = <0xFC00000>;
+					iova-region-len = <0x12E00000>;
 					iova-region-id = <0x1>;
 					status = "ok";
 				};
@@ -1007,7 +1019,7 @@
 				iova-mem-region-fwuncached-region {
 					/* FW uncached region is 7MB long */
 					iova-region-name = "fw_uncached";
-					iova-region-start = <0x10400000>;
+					iova-region-start = <0x13600000>;
 					iova-region-len = <0x700000>;
 					iova-region-id = <0x6>;
 					status = "ok";
@@ -1016,8 +1028,8 @@
 				iova-mem-region-io {
 					/* IO region is approximately 3.8 GB */
 					iova-region-name = "io";
-					iova-region-start = <0x10c00000>;
-					iova-region-len = <0xee300000>;
+					iova-region-start = <0x13e00000>;
+					iova-region-len = <0xeb100000>;
 					iova-region-id = <0x3>;
 					iova-region-discard = <0xe0000000 0x800000>;
 					status = "ok";
@@ -1026,23 +1038,30 @@
 				iova-mem-qdss-region {
 					/* QDSS region is appropriate 1MB */
 					iova-region-name = "qdss";
-					iova-region-start = <0x10b00000>;
+					iova-region-start = <0x13d00000>;
 					iova-region-len = <0x100000>;
 					iova-region-id = <0x5>;
 					qdss-phy-addr = <0x16790000>;
 					status = "ok";
 				};
 			};
+
+			marble_camera_icp_iova: iova-reservation {
+				/* Exclude firmware/shared IOVAs and the legacy discard hole. */
+				iommu-addresses = <&marble_camera_icp 0x0 0x13e00000>,
+						  <&marble_camera_icp 0xe0000000 0x800000>,
+						  <&marble_camera_icp 0xfef00000 0x1100000>;
+			};
 		};
 
-		msm_cam_smmu_cpas_cdm {
+		marble_camera_cpas_cdm: msm_cam_smmu_cpas_cdm {
 			compatible = "qcom,msm-cam-smmu-cb";
 			iommus = <&apps_smmu 0x20C0 0x0400>,
 				<&apps_smmu 0x24C0 0x0400>,
 				<&apps_smmu 0x20A0 0x0400>,
 				<&apps_smmu 0x24A0 0x0400>;
 			cam-smmu-label = "cpas-cdm", "rt-cdm";
-			qcom,iommu-dma-addr-pool = <0x100000 0xffe00000>;
+			memory-region = <&marble_camera_cpas_cdm_iova>;
 			dma-coherent;
 			multiple-client-devices;
 			cpas_cdm_iova_mem_map: iova-mem-map {
@@ -1056,6 +1075,11 @@
 					iova-region-id = <0x3>;
 					status = "ok";
 				};
+			};
+
+			marble_camera_cpas_cdm_iova: iova-reservation {
+				iommu-addresses = <&marble_camera_cpas_cdm 0x0 0x100000>,
+						  <&marble_camera_cpas_cdm 0xfff00000 0x100000>;
 			};
 		};
 

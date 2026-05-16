@@ -20,3 +20,13 @@
 &waipio_snd {
 	compatible = "qcom,waipio-asoc-snd";
 };
+
+&msm_audio_ion {
+	/delete-property/ qcom,iommu-dma-addr-pool;
+	memory-region = <&audio_resv_region>;
+
+	audio_resv_region: iova-reservation {
+		iommu-addresses = <&msm_audio_ion 0x0 0x10000000>,
+				  <&msm_audio_ion 0x20000000 0xe0000000>;
+	};
+};
