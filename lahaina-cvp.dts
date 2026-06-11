@@ -1,0 +1,21 @@
+/dts-v1/;
+/plugin/;
+
+#include <dt-bindings/interrupt-controller/arm-gic.h>
+#include <dt-bindings/soc/qcom,ipcc.h>
+#include <dt-bindings/interconnect/qcom,lahaina.h>
+#include <dt-bindings/clock/qcom,gcc-sm8350.h>
+#include <dt-bindings/clock/qcom,sm8350-videocc.h>
+#include <dt-bindings/reset/qcom,sm8350-videocc.h>
+#include "lahaina-cvp.dtsi"
+
+
+/ {
+        //model = "Qualcomm Technologies, Inc. Lahaina MTP v2";
+	model = "Qualcomm Technologies, Inc. Lahaina";
+        compatible = "qcom,lahaina";
+        qcom,msm-id = <415 0x10000>, <456 0x10000>, <501 0x10000>,
+		      <415 0x20000>, <456 0x20000>, <501 0x20000>;
+        qcom,board-id = <0 0>, <0x20108 0>;
+};
+
