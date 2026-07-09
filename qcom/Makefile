@@ -195,6 +195,14 @@ waipio-overlays-dtb-$(CONFIG_ARCH_WAIPIO) += $(WAIPIO_BOARDS) $(WAIPIO_BASE_DTB)
 
 dtb-y += $(waipio-dtb-y) $(waipio-overlays-dtb-y)
 
+CAPE_BASE_DTB += cape.dtb
+CAPE_BOARDS += cape-qrd-pm8010-overlay.dtbo
+
+cape-dtb-$(CONFIG_ARCH_WAIPIO) += \
+	$(call add-overlays, $(CAPE_BOARDS),$(CAPE_BASE_DTB))
+cape-overlays-dtb-$(CONFIG_ARCH_WAIPIO) += $(CAPE_BOARDS) $(CAPE_BASE_DTB)
+dtb-y += $(cape-dtb-y) $(cape-overlays-dtb-y)
+
 DIWALI_BASE_DTB += diwali.dtb diwalip.dtb diwali-lte.dtb diwali-hsp.dtb
 DIWALI_BOARDS += \
 		diwali-rumi-overlay.dtbo \
