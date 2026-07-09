@@ -194,7 +194,7 @@
 		};
 	};
 
-	pm8450_tz {
+	pm8450-thermal {
 		cooling-maps {
 			pm8450_cpu4_freq {
 				trip = <&pm8450_trip0>;

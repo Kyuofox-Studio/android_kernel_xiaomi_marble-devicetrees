@@ -311,6 +311,7 @@ _platform_map = {
         ],
     },
     "waipio": {
+        "binary_compatible_with": ["cape"],
         "dtb_list": [
             # keep sorted
             {"name": "waipio.dtb"},
@@ -359,6 +360,10 @@ _platform_map = {
             {"name": "diwali-qrd-nopmi-overlay.dtbo"},
             {"name": "diwali-qrd-pm8350b-overlay.dtbo"},
         ],
+    },
+    "cape": {
+        "dtb_list": [{"name": "cape.dtb"}],
+        "dtbo_list": [{"name": "cape-qrd-pm8010-overlay.dtbo"}],
     },
     "malabar": {
         "dtb_list": [
