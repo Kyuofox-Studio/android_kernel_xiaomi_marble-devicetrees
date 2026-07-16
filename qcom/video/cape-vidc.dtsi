@@ -1,0 +1,15 @@
+// SPDX-License-Identifier: BSD-3-Clause
+
+#include <dt-bindings/clock/qcom,gcc-sm8450.h>
+#include <dt-bindings/clock/qcom,sm8450-videocc.h>
+#include "waipio-vidc.dtsi"
+
+&msm_vidc {
+	/delete-property/ venus-supply;
+	/delete-property/ vcodec0-supply;
+	iris-ctl-supply = <&video_cc_mvs0c_gdsc>;
+	vcodec-supply = <&video_cc_mvs0_gdsc>;
+	clock-names = "gcc_video_axi0", "core_clk", "vcodec_clk",
+		      "video_cc_mvs0_clk_src";
+	pas-id = <9>;
+};
