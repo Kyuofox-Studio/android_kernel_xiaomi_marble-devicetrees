@@ -1,0 +1,22 @@
+// SPDX-License-Identifier: BSD-3-Clause
+
+#include "waipio-audio.dtsi"
+
+&remoteproc_adsp_glink {
+	#address-cells = <1>;
+	#size-cells = <0>;
+};
+
+&audio_gpr {
+	#address-cells = <1>;
+	#size-cells = <0>;
+};
+
+&spf_core_platform {
+	#address-cells = <1>;
+	#size-cells = <1>;
+};
+
+&waipio_snd {
+	compatible = "qcom,waipio-asoc-snd";
+};

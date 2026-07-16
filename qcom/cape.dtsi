@@ -1520,7 +1520,7 @@
 		qcom,smem-states = <&adsp_smp2p_out 0>;
 		qcom,smem-state-names = "stop";
 
-		glink_edge: glink-edge {
+		remoteproc_adsp_glink: glink_edge: glink-edge {
 			qcom,remote-pid = <2>;
 			transport = "smem";
 			mboxes = <&ipcc_mproc IPCC_CLIENT_LPASS
@@ -3183,6 +3183,11 @@
 #include "cape-pcie.dtsi"
 #include "msm-rdbg.dtsi"
 #include "ipcc-test.dtsi"
+#include "audio/cape-audio.dtsi"
+#include "camera/cape-camera.dtsi"
+#include "display/display/cape-sde.dtsi"
+#include "mmrm/cape/cape-mmrm.dtsi"
+#include "video/cape-vidc.dtsi"
 #include "waipio-walt.dtsi"
 
 &qupv3_se7_2uart {
