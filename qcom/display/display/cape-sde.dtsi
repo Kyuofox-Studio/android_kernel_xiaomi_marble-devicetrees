@@ -1,0 +1,68 @@
+// SPDX-License-Identifier: BSD-3-Clause
+
+#include "waipio-sde.dtsi"
+
+&mdss_mdp {
+	clocks = <&gcc GCC_DISP_AHB_CLK>,
+		<&gcc GCC_DISP_HF_AXI_CLK>, <&gcc GCC_DISP_SF_AXI_CLK>,
+		<&dispcc DISP_CC_MDSS_AHB_CLK>,
+		<&dispcc DISP_CC_MDSS_MDP_CLK>,
+		<&dispcc DISP_CC_MDSS_MDP_CLK_SRC>,
+		<&dispcc DISP_CC_MDSS_VSYNC_CLK>,
+		<&dispcc DISP_CC_MDSS_MDP_LUT_CLK>,
+		<&dispcc DISP_CC_MDSS_ROT_CLK>;
+	clock-names = "gcc_iface", "gcc_bus", "gcc_nrt_bus",
+		"iface_clk", "branch_clk", "core_clk", "vsync_clk",
+		"lut_clk", "rot_clk";
+	clock-rate = <0 0 0 0 500000000 500000000 19200000 500000000 19200000>;
+	clock-max-rate = <0 0 0 0 500000000 500000000 19200000 500000000 300000000>;
+	clock-mmrm = <0 0 0 0 0 DISP_CC_MDSS_MDP_CLK_SRC 0 0 0>;
+};
+
+&sde_dp_pll {
+	compatible = "qcom,dp-pll-4nm-v1";
+};
+
+&sde_dp {
+	vdda-1p2-supply = <&L10C>;
+};
+
+&mdss_dsi0 {
+	vdda-1p2-supply = <&L10C>;
+
+	qcom,ctrl-supply-entries {
+		qcom,ctrl-supply-entry@0 {
+			qcom,supply-max-voltage = <1304000>;
+		};
+	};
+};
+
+&mdss_dsi_phy0 {
+	compatible = "qcom,dsi-phy-v4.3.2";
+
+	qcom,phy-supply-entries {
+		qcom,phy-supply-entry@0 {
+			qcom,supply-max-voltage = <958000>;
+		};
+	};
+};
+
+&mdss_dsi1 {
+	vdda-1p2-supply = <&L10C>;
+
+	qcom,ctrl-supply-entries {
+		qcom,ctrl-supply-entry@0 {
+			qcom,supply-max-voltage = <1304000>;
+		};
+	};
+};
+
+&mdss_dsi_phy1 {
+	compatible = "qcom,dsi-phy-v4.3.2";
+
+	qcom,phy-supply-entries {
+		qcom,phy-supply-entry@0 {
+			qcom,supply-max-voltage = <958000>;
+		};
+	};
+};
