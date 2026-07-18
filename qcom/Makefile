@@ -1,5 +1,10 @@
 # SPDX-License-Identifier: GPL-2.0
 
+ifeq ($(CONFIG_ARCH_WAIPIO),y)
+DTC_INCLUDE += $(srctree)/../vendor/qcom/opensource/audio-kernel/include
+DTC_INCLUDE += $(srctree)/../vendor/qcom/opensource/camera-kernel
+endif
+
 # add-overlay defines the target with following naming convention:
 # <base>-<board>-dtbs = base.dtb board.dtbo
 #

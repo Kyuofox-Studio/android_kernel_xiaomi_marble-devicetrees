@@ -11,6 +11,7 @@ kernel_dtstree(
             "qcom/**/*.dtsi",
             "qcom/**/*.dts",
             "qcom/**/*.dtso",
+            "qcom/**/bindings/**",
             "bindings/**/*",
         ],
         exclude = [
@@ -19,6 +20,11 @@ kernel_dtstree(
             "**/*.bazel",
             "**/*.bzl",
         ],
-    ) + ["//common:kernel_aarch64_sources"],
+    ) + [
+        "//common:kernel_aarch64_sources",
+        "//vendor/qcom/opensource/audio-kernel:audio_dt_bindings",
+        "//vendor/qcom/opensource/camera-kernel:camera_dt_bindings",
+        "//soc-repo/arch/arm64/boot/dts/vendor/qcom/wlan:wlan_dt_sources",
+    ],
     visibility = ["//visibility:public"],
 )

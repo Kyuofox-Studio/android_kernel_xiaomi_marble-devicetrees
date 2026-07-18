@@ -13,3 +13,15 @@ devicetree_library(
 )
 
 define_all_targets()
+
+# Make WLAN inputs available to the combined kernel_dtstree package.
+filegroup(
+    name = "wlan_dt_sources",
+    srcs = glob([
+        "**/*.dts",
+        "**/*.dtsi",
+        "**/*.dtso",
+        "bindings/**",
+    ]),
+    visibility = ["//visibility:public"],
+)
