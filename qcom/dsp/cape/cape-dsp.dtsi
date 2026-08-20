@@ -1,0 +1,24 @@
+// SPDX-License-Identifier: BSD-3-Clause
+
+#include "../waipio/waipio-dsp.dtsi"
+
+&remoteproc_adsp_glink {
+	qcom,fastrpc {
+		#address-cells = <1>;
+		#size-cells = <0>;
+	};
+};
+
+&remoteproc_slpi_glink {
+	qcom,fastrpc {
+		#address-cells = <1>;
+		#size-cells = <0>;
+	};
+};
+
+&remoteproc_cdsp_glink {
+	qcom,fastrpc {
+		#address-cells = <1>;
+		#size-cells = <0>;
+	};
+};
