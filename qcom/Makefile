@@ -1386,4 +1386,7 @@ endif
 
 always-y        := $(dtb-y)
 subdir-y        := $(dts-dirs)
+ifneq ($(CONFIG_ARCH_WAIPIO),y)
+subdir-y        += audio bt camera cvp data display dsp eSE fingerprint graphics mm mm-sys mmrm nfc securemsm synx video wlan
+endif
 clean-files     := *.dtb *.dtbo
