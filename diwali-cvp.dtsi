@@ -4,8 +4,8 @@
  */
 
 &soc {
-	msm_cvp: qcom,cvp@ab00000 {
-		compatible = "qcom,msm-cvp", "qcom,fillmore-cvp";
+	msm_cvp21: qcom,cvp@ab00000 {
+		compatible = "qcom,msm-cvp21", "qcom,fillmore-cvp";
 		status = "ok";
 		reg = <0xab00000 0x100000>;
 		interrupts = <GIC_SPI 234 IRQ_TYPE_LEVEL_HIGH>;
@@ -48,7 +48,7 @@
  		/* Buses */
 
 		cvp_cnoc {
-			compatible = "qcom,msm-cvp,bus";
+			compatible = "qcom,msm-cvp21,bus";
 			qcom,bus-governor = "performance";
 			qcom,bus-range-kbps = <1000 1000>;
 			interconnects = <&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_VENUS_CFG>;
@@ -56,7 +56,7 @@
 		};
 
 		cvp_bus_ddr {
-			compatible = "qcom,msm-cvp,bus";
+			compatible = "qcom,msm-cvp21,bus";
 			qcom,bus-governor = "performance";
 			qcom,bus-range-kbps = <1000 6533000>;
 			interconnects = <&mmss_noc MASTER_VIDEO_PROC &mc_virt SLAVE_EBI1>;
@@ -79,7 +79,7 @@
  				<&cvp_secure_pixel_cb      0x4b000000  0xb5000000>;
  		};
 		cvp_non_secure_cb: cvp_non_secure_cb {
-			compatible = "qcom,msm-cvp,context-bank";
+			compatible = "qcom,msm-cvp21,context-bank";
 			label = "cvp_hlos";
 			iommus = <&apps_smmu 0x2140 0x400>;
 			buffer-types = <0xfff>;
@@ -89,7 +89,7 @@
 		};
 
 		cvp_secure_nonpixel_cb: cvp_secure_nonpixel_cb {
-			compatible = "qcom,msm-cvp,context-bank";
+			compatible = "qcom,msm-cvp21,context-bank";
 			label = "cvp_sec_nonpixel";
 			iommus = <&apps_smmu 0x2144 0x400>;
 			buffer-types = <0x741>;
@@ -99,7 +99,7 @@
 		};
 
 		cvp_secure_pixel_cb: cvp_secure_pixel_cb {
-			compatible = "qcom,msm-cvp,context-bank";
+			compatible = "qcom,msm-cvp21,context-bank";
 			label = "cvp_sec_pixel";
 			iommus = <&apps_smmu 0x2143 0x400>;
 			buffer-types = <0x106>;
@@ -110,7 +110,7 @@
 
  		/* Memory Heaps */
 		qcom,msm-cvp,mem_cdsp {
-			compatible = "qcom,msm-cvp,mem-cdsp";
+			compatible = "qcom,msm-cvp21,mem-cdsp";
 			memory-region = <&cdsp_cvp_mem>;
 		};
 
