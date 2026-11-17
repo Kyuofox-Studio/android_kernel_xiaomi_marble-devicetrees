@@ -115,7 +115,12 @@
 };
 
 &qupv3_se4_i2c {
+	#address-cells = <1>;
+	#size-cells = <0>;
+	status = "ok";
 	qcom,i2c-touch-active = "focaltech,fts_ts";
+	qcom,la-vm;
+
 	focaltech@38 {
 		compatible = "focaltech,fts_ts";
                 reg = <0x38>;
@@ -126,6 +131,7 @@
                 focaltech,max-touch-number = <5>;
                 focaltech,display-coords = <0 0 1080 2340>;
                 focaltech,touch-type = "primary";
+		focaltech,qts_en;
 
                 vdd-supply = <&L3C>;
 
@@ -133,13 +139,14 @@
                 pinctrl-0 = <&ts_active>;
                 pinctrl-1 = <&ts_int_suspend &ts_reset_suspend>;
                 pinctrl-2 = <&ts_release>;
-                focaltech,trusted-touch-mode = "vm_mode";
-                focaltech,touch-environment = "pvm";
-                focaltech,trusted-touch-type = "primary";
-                focaltech,trusted-touch-spi-irq = <754>;
-                focaltech,trusted-touch-io-bases = <0x990000 0x910000>;
-                focaltech,trusted-touch-io-sizes = <0x1000 0x4000>;
-                focaltech,trusted-touch-vm-gpio-list = <&tlmm 16 0 &tlmm 17 0 &tlmm 18 0
+
+                qts,trusted-touch-mode = "vm_mode";
+                qts,touch-environment = "pvm";
+                qts,trusted-touch-type = "primary";
+                qts,trusted-touch-spi-irq = <754>;
+                qts,trusted-touch-io-bases = <0x990000 0x910000>;
+                qts,trusted-touch-io-sizes = <0x1000 0x4000>;
+                qts,trusted-touch-vm-gpio-list = <&tlmm 16 0 &tlmm 17 0 &tlmm 18 0
                                                 &tlmm 19 0 &tlmm 20 0 &tlmm 21 0x2008>;
 		panel = <&dsi_r66451_amoled_cmd
 			&dsi_r66451_amoled_video>;
