@@ -195,7 +195,7 @@ waipio-overlays-dtb-$(CONFIG_ARCH_WAIPIO) += $(WAIPIO_BOARDS) $(WAIPIO_BASE_DTB)
 
 dtb-y += $(waipio-dtb-y) $(waipio-overlays-dtb-y)
 
-CAPE_BASE_DTB += cape.dtb
+CAPE_BASE_DTB += cape.dtb cape-v2.dtb capep.dtb
 CAPE_BOARDS += cape-qrd-pm8010-overlay.dtbo
 
 cape-dtb-$(CONFIG_ARCH_WAIPIO) += \
