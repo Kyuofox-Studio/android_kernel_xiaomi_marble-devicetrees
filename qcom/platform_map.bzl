@@ -362,7 +362,11 @@ _platform_map = {
         ],
     },
     "cape": {
-        "dtb_list": [{"name": "cape.dtb"}],
+        "dtb_list": [
+            {"name": "cape.dtb"},
+            {"name": "cape-v2.dtb"},
+            {"name": "capep.dtb", "apq": True},
+        ],
         "dtbo_list": [{"name": "cape-qrd-pm8010-overlay.dtbo"}],
     },
     "malabar": {
