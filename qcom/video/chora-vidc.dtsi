@@ -18,7 +18,7 @@
 		/* Power Domains */
 		power-domains = <&videocc VIDEO_CC_MVS0C_GDSC>,
 				<&videocc VIDEO_CC_MVS0_GDSC>;
-		power-domain-names = "iris-ctl", "vcodec";
+		power-domain-names = "venus", "vcodec0";
 
 		/* Clocks */
 		clocks =
@@ -29,11 +29,11 @@
 			<&videocc VIDEO_CC_VENUS_AHB_CLK>,
 			<&videocc VIDEO_CC_MVS0_CLK_SRC>;
 		clock-names =
-			"video_ctl_axi_clk",
-			"video_mvs0_axi_clk",
-			"core_clk",
-			"vcodec_clk",
-			"iface_clk",
+			"bus",
+			"vcodec_bus",
+			"core",
+			"vcodec_core",
+			"iface",
 			"video_cc_iris_clk_src";
 		clock-ids =
 			<VIDEO_CC_MVSC_CTL_AXI_CLK

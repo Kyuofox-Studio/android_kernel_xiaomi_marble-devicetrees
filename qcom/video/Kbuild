@@ -39,6 +39,11 @@ ifeq ($(CONFIG_ARCH_CHORA), y)
 dtbo-y += chora-vidc.dtbo
 endif
 
+
+ifeq ($(CONFIG_ARCH_DIWALI), y)
+dtbo-y += diwali-vidc.dtbo
+endif
+
 ifeq ($(CONFIG_ARCH_LEMANS), y)
 ifeq ($(CONFIG_ARCH_QTI_VM), y)
 dtbo-y += sa8797p-vidc-vm-la.dtbo
@@ -77,6 +82,7 @@ endif
 
 ifeq ($(CONFIG_ARCH_SHIKRA), y)
 dtbo-y += shikra-vidc.dtbo
+dtbo-y += shikra_tiny-vidc.dtbo
 endif
 
 always-y    := $(dtb-y) $(dtbo-y)

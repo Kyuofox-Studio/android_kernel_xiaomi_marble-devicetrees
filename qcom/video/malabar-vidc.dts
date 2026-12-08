@@ -15,6 +15,7 @@
 	model = "Qualcomm Technologies, Inc. malabar";
 	compatible = "qcom,malabar";
 	qcom,msm-id = <0x10002DD 0x10000>, <733 0x10000>,
-		<0x10002F5 0x10000>, <757 0x10000>;
+		<0x10002F5 0x10000>, <757 0x10000>,
+                <0x1000320 0x10000>, <800 0x10000>;
 	qcom,board-id = <0 0>, <0 0x600>;
 };
