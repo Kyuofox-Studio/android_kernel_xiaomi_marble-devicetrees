@@ -120,6 +120,13 @@
 		memory-region = <&kinfo_mem>;
 	};
 
+	tsc@1c81000 {
+		compatible = "qcom,tsc-vm";
+		reg = <0x1c81000 0x1000>;
+		reg-names = "tsc";
+		qcom,tsc-nsec-update;
+	};
+
 	va_mini_dump: va_mini_dump {
 		compatible = "qcom,va-minidump";
 		memory-region = <&va_md_mem>;
@@ -228,4 +235,19 @@
 		instance-id = <1>;
 		dsp-type = <5>;
 	};
+};
+
+&qvm_vdev_gic {
+		gic_its: msi-controller@0x17040000 {
+			compatible = "arm,gic-v3-its";
+			msi-controller;
+			#msi-cells = <1>;
+			reg = <0x17040000 0x20000>;
+		};
+};
+
+&ufshc2_mem {
+	status = "ok";
+	power-domains = <&scmi_power 31>;
+	interrupts = <GIC_SPI 718 IRQ_TYPE_LEVEL_HIGH>;
 };

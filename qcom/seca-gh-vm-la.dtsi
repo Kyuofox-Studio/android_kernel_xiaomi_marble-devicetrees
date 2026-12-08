@@ -17,7 +17,7 @@
 
 	chosen {
 		bootargs = "console=hvc0 root=/dev/ram rw rootwait nokaslr log_buf_len=1M ufshcd-core.use_mcq_mode=n kpti=0 loglevel=8 printk.devkmsg=on maxcpus=8 driver_async_probe=arm-scmi fw_devlink.strict=1 iommu.strict=0";
-		bootconfig = "androidboot.fstab_suffix=hgy.seca.qcom";
+		bootconfig = "androidboot.fstab_suffix=hgy.seca.qcom","androidboot.dtbo_idx=34";
 	};
 
 	reserved_memory: reserved-memory {
@@ -371,7 +371,7 @@
 		vendor = "QTI";
 		image-name = "qcom,autogvm";
 		qcom,pasid = <0x0 0x2c>;
-		qcom,qtee-config-info = "p=3,16,57,77,78,7A,7C,8F,97,159,199,47E,7F1,10C;ta=keymaster64,widevine,pr_3_0,she_gvm,wvqcomkeyprov,drmsampleapp,smpcpyap64,featenabler,auto_test_a,auto_test_b,auto_test_c,auto_test_d,auto_test_e,auto_test_f,auto_test_g,auto_test_h,auto_test_i,auto_test_j,auto_test_k,auto_test_l,auto_test_m,auto_test_n,auto_test_o,auto_test_p,auto_test_320,auto_test_321,auto_test_322,auto_test_323,auto_test_324,apttestapp,apttestapp64,aptcryptotestapp,aptcryptotestapp64,smplserv,tzecotestapp,tzecotestappcbo1,smci_auto_test_1,smci_auto_test_2,smci_auto_test_3,smci_auto_test_4,smci_auto_test_5,smci_auto_test_6,smci_auto_test_7,smci_auto_test_8,smci_auto_test_9,smci_auto_test_10,smci_auto_test_11,smci_auto_test_12,smci_auto_test_13,smci_auto_test_14,smci_auto_test_15,smci_auto_test_16,smci_auto_test_init_crash,smci_auto_test_restartable,smci_auto_test_shutdown_crash,fsp_test_1,fsp_test_2,fsp_test_3,bintestapp64,tzecotestapp1,crypto_testapp,sst_testapp,autosst_testapp,auto_test_unpermitted,FD02C9DA-306C-48C7-A49C-BBD827AE86EF,5AF8C3E6-D9DF-446E-4FF2-D4D58E8CA49B,19CE19B9-FD73-4262-8553-E5CAC40C895A,C02CAC07-2639-4EF0-BC12-C4AF1FB3E276,15C6B6E4-D083-48E4-8744-4D90A8FF1EF2,CAD10542-34E4-452D-6156-E979AA6E61BC,23914957-C174-4EA6-54D1-DA820F77B4B0,5AF8C3E6-D9DF-446E-4FF2-C3C47D7B938A,CAD10542-34E4-452D-6156-E979AA6E6132,5AF8C3E6-D9DF-446E-4FF2-B2B36C6A8279,5AF8C3E6-D9DF-446E-4FF2-D4D58E8CA49B,19CE19B9-FD73-4262-8553-E5CAC40C895A,C02CAC07-2639-4EF0-BC12-C4AF1FB3E276,15C6B6E4-D083-48E4-8744-4D90A8FF1EF2,CAD10542-34E4-452D-6156-E979AA6E61BC,23914957-C174-4EA6-54D1-DA820F77B4B0,5AF8C3E6-D9DF-446E-4FF2-C3C47D7B938A,CAD10542-34E4-452D-6156-E979AA6E6132,5AF8C3E6-D9DF-446E-4FF2-B2B36C6A8279,9824F733-FAC7-502A-81A0-84F6EE3DDACE,20F800CD-0E9B-55CF-A363-1498C26C7100,F577386D-AE4A-5728-921F-F97407BB30A0,3F3E0440-3CD7-5A81-A5DF-6AEB9A0A096C,2DB53398-CA4E-5342-BDED-4544A9039DEA,4C179CF2-22E0-5860-982F-5BBE195F9B0A,CE79BE1D-B0A5-5E69-87C6-6524649F1BEC,F54046B4-11FA-5F76-B4CC-39F58AF4011F,D1DB4C3F-B1E5-5A7F-817E-B49AF2632D1A,2F9D7B61-C79B-5D0B-8FA5-ECCFAE233B7C,220249E5-787C-5F61-B7E6-F69E589F37D6,D4ADCDC0-FF3F-52FA-9267-23971A192A73,0E0F184C-A5F3-543F-9CBF-5104168FE101,1B196214-0457-5774-B768-E8B6F139BECC,AE80F099-54A0-532B-A7BF-58DDB08F2407,E0C6693B-0945-5E72-9385-D71353B81721,10D761D9-037A-51E3-9955-028AF5A77FBA,D9BCD049-9321-52CC-B310-A62789FF3833,3BAA90A5-E4BA-52E9-9A63-EF71FF188B81,71BACACB-52EB-53A5-AA61-510923212679,8A0B3DF4-4947-49E4-85A7-67D7D73B5314,DC0ED4E6-819A-4560-BF13-B4948A7B4379,FF722055-FDC3-4C17-B53D-669E19A358F8,BEE83CCC-0DCC-420F-BAF6-F3F8B48DB22D,534D4152-542D-4353-4C54-2D54412D4552,534D4152-5443-534C-5445-5252544F4F53,534D4152-542D-4353-4C54-2D54412D5355,534D4152-5443-534C-544F-53345041524D,534D4152-542D-4353-4C54-2D54412D5354,534D4152-5443-534C-5443-4C4950415241,534D4152-5443-534C-5443-4C49504F5053,534D4152-542D-4353-4C54-2D54412D3031,534D4152-5443-534C-5441-544346494341,534d4152-5443-534c-5454-434649434132,534D4152-5443-534C-4D4C-54494E535443,534D4152-5443-534C-5347-4C494E535443,534D4152-5443-534C-434C-4F50414E4943,534D4152-5443-4C53-4152-4954484D4554,534D4152-5443-534C-5443-525950544F31,534D4152-5443-534C-5444-415441535431,534D4152-5443-534C-5F54-494D45415049,5AB106AE-7F60-11EA-BC55-0242AC130003,4E3F7FF3-7EDE-45FD-9BAA-7863611E0897,smplap64,ukpapp,unified_key_prov,ukpclnt,sbservice;";
+		qcom,qtee-config-info = "p=3,16,57,77,78,7A,7C,8F,97,159,199,47E,7F1,10C;ta=keymaster64,widevine,pr_3_0,she_gvm,wvqcomkeyprov,drmsampleapp,smpcpyap64,featenabler,auto_test_a,auto_test_b,auto_test_c,auto_test_d,auto_test_e,auto_test_f,auto_test_g,auto_test_h,auto_test_i,auto_test_j,auto_test_k,auto_test_l,auto_test_m,auto_test_n,auto_test_o,auto_test_p,auto_test_320,auto_test_321,auto_test_322,auto_test_323,auto_test_324,apttestapp,apttestapp64,aptcryptotestapp,aptcryptotestapp64,smplserv,tzecotestapp,tzecotestappcbo1,smci_auto_test_1,smci_auto_test_2,smci_auto_test_3,smci_auto_test_4,smci_auto_test_5,smci_auto_test_6,smci_auto_test_7,smci_auto_test_8,smci_auto_test_9,smci_auto_test_10,smci_auto_test_11,smci_auto_test_12,smci_auto_test_13,smci_auto_test_14,smci_auto_test_15,smci_auto_test_16,smci_auto_test_init_crash,smci_auto_test_restartable,smci_auto_test_shutdown_crash,fsp_test_1,fsp_test_2,fsp_test_3,bintestapp64,tzecotestapp1,crypto_testapp,sst_testapp,autosst_testapp,auto_test_unpermitted,tz_auto_test_a,tz_auto_test_b,tz_auto_test_c,tz_auto_test_d,tz_auto_test_e,tz_auto_test_f,tz_auto_test_g,tz_auto_test_h,tz_auto_test_i,tz_auto_test_j,sst_crypto_test_a,sst_crypto_test_b,sst_crypto_test_c,sst_crypto_test_d,FD02C9DA-306C-48C7-A49C-BBD827AE86EF,5AF8C3E6-D9DF-446E-4FF2-D4D58E8CA49B,19CE19B9-FD73-4262-8553-E5CAC40C895A,C02CAC07-2639-4EF0-BC12-C4AF1FB3E276,15C6B6E4-D083-48E4-8744-4D90A8FF1EF2,CAD10542-34E4-452D-6156-E979AA6E61BC,23914957-C174-4EA6-54D1-DA820F77B4B0,5AF8C3E6-D9DF-446E-4FF2-C3C47D7B938A,CAD10542-34E4-452D-6156-E979AA6E6132,5AF8C3E6-D9DF-446E-4FF2-B2B36C6A8279,5AF8C3E6-D9DF-446E-4FF2-D4D58E8CA49B,19CE19B9-FD73-4262-8553-E5CAC40C895A,C02CAC07-2639-4EF0-BC12-C4AF1FB3E276,15C6B6E4-D083-48E4-8744-4D90A8FF1EF2,CAD10542-34E4-452D-6156-E979AA6E61BC,23914957-C174-4EA6-54D1-DA820F77B4B0,5AF8C3E6-D9DF-446E-4FF2-C3C47D7B938A,CAD10542-34E4-452D-6156-E979AA6E6132,5AF8C3E6-D9DF-446E-4FF2-B2B36C6A8279,9824F733-FAC7-502A-81A0-84F6EE3DDACE,20F800CD-0E9B-55CF-A363-1498C26C7100,F577386D-AE4A-5728-921F-F97407BB30A0,3F3E0440-3CD7-5A81-A5DF-6AEB9A0A096C,2DB53398-CA4E-5342-BDED-4544A9039DEA,4C179CF2-22E0-5860-982F-5BBE195F9B0A,CE79BE1D-B0A5-5E69-87C6-6524649F1BEC,F54046B4-11FA-5F76-B4CC-39F58AF4011F,D1DB4C3F-B1E5-5A7F-817E-B49AF2632D1A,2F9D7B61-C79B-5D0B-8FA5-ECCFAE233B7C,220249E5-787C-5F61-B7E6-F69E589F37D6,D4ADCDC0-FF3F-52FA-9267-23971A192A73,0E0F184C-A5F3-543F-9CBF-5104168FE101,1B196214-0457-5774-B768-E8B6F139BECC,AE80F099-54A0-532B-A7BF-58DDB08F2407,E0C6693B-0945-5E72-9385-D71353B81721,10D761D9-037A-51E3-9955-028AF5A77FBA,D9BCD049-9321-52CC-B310-A62789FF3833,3BAA90A5-E4BA-52E9-9A63-EF71FF188B81,71BACACB-52EB-53A5-AA61-510923212679,8A0B3DF4-4947-49E4-85A7-67D7D73B5314,DC0ED4E6-819A-4560-BF13-B4948A7B4379,FF722055-FDC3-4C17-B53D-669E19A358F8,BEE83CCC-0DCC-420F-BAF6-F3F8B48DB22D,534D4152-542D-4353-4C54-2D54412D4552,534D4152-5443-534C-5445-5252544F4F53,534D4152-542D-4353-4C54-2D54412D5355,534D4152-5443-534C-544F-53345041524D,534D4152-542D-4353-4C54-2D54412D5354,534D4152-5443-534C-5443-4C4950415241,534D4152-5443-534C-5443-4C49504F5053,534D4152-542D-4353-4C54-2D54412D3031,534D4152-5443-534C-5441-544346494341,534d4152-5443-534c-5454-434649434132,534D4152-5443-534C-4D4C-54494E535443,534D4152-5443-534C-5347-4C494E535443,534D4152-5443-534C-434C-4F50414E4943,534D4152-5443-4C53-4152-4954484D4554,534D4152-5443-534C-5443-525950544F31,534D4152-5443-534C-5444-415441535431,534D4152-5443-534C-5F54-494D45415049,5AB106AE-7F60-11EA-BC55-0242AC130003,4E3F7FF3-7EDE-45FD-9BAA-7863611E0897,A5E92F24-B0DF-45FA-B131-0ACBECC8DB88,A22AC06E-B2F9-4091-9A83-872E64FFE944,928AC53E-8D99-4C96-8371-1C240C0F1B83,C99B1969-6DE2-4974-B721-AEB6955719E7,smplap64,ukpapp,unified_key_prov,ukpclnt,sbservice;";
 		qcom,secdomain-ids = <52 9 10>;
 		qcom,primary-vm-index = <0>;
 		vm-attrs = "guest-ram-dump" ,"vpm-virq", "allow-unprotected";
@@ -761,7 +761,7 @@
 				vdevice-type = "virtio-mmio";
 				patch = "/virtio_blk_userdata";
 				peer-default;
-				vqs-num = <0x1>;
+				vqs-num = <0x6>;
 				push-compatible = "virtio,mmio";
 				sync-reset;
 				dma-coherent;
@@ -777,7 +777,7 @@
 				vdevice-type = "virtio-mmio";
 				patch = "/virtio_blk_super";
 				peer-default;
-				vqs-num = <0x1>;
+				vqs-num = <0x6>;
 				push-compatible = "virtio,mmio";
 				sync-reset;
 				dma-coherent;
@@ -1633,6 +1633,8 @@
 		reg = <0x17a00000 0x10000>, /* GICD */
 		      <0x17a60000 0x240000>; /* GICR * 18 */
 		interrupts = <GIC_PPI 9 IRQ_TYPE_LEVEL_HIGH>;
+		#address-cells = <1>;
+		#size-cells = <1>;
 		gic_its: msi-controller@0x17040000 {
 			compatible = "arm,gic-v3-its";
 			msi-controller;
@@ -1914,6 +1916,46 @@
 	logbuf: qcom,logbuf-vendor-hooks {
 		compatible = "qcom,logbuf-vendor-hooks";
 	};
+
+	sdhc_4_dma_resv: sdhc_4_dma_resv_region {
+		/*
+		 * Restrict IOVA mappings for SDHC4 buffers to the 256 MB region
+		 * from 0x40000000 - 0x4fffffff.
+		 */
+		iommu-addresses = <&sdhc_4 0x0 0x40000000>,
+		<&sdhc_4 0x50000000 0xb0000000>;
+	};
+
+	sdhc_4: sdhci@00b84000 {
+		compatible = "qcom,sa7255-sdhci";
+
+		reg = <0x00b84000 0x1000>;
+		reg-names = "hc";
+
+		interrupts = <GIC_SPI 261 IRQ_TYPE_LEVEL_HIGH>,
+		<GIC_SPI 227 IRQ_TYPE_LEVEL_HIGH>;
+		interrupt-names = "hc_irq", "pwr_irq";
+
+		bus-width = <4>;
+
+		no-sd;
+		no-mmc;
+		non-removable;
+
+		cap-sd-highspeed;
+		no-1-8-v;
+		max-frequency = <50000000>;
+
+		memory-region = <&sdhc_4_dma_resv>;
+		iommus = <&apps_smmu_0 0x1380 0x0>;
+		qcom,iommu-dma = "fastmap";
+		dma-coherent;
+
+		power-domains = <&scmi_power 24>, <&scmi_perf 6>;
+		power-domain-names = "power", "perf";
+		status = "okay";
+	};
+
 };
 
 &remoteproc_cdsp_glink {

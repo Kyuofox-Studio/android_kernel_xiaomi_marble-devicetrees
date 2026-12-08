@@ -97,6 +97,12 @@
 			qcom,label = <0x61>;
 		};
 
+		ipc_shared_mem: ipc_shared_mem@ad000000 {
+			reg = <0x0 0xad000000 0x0 0x2000000>;
+			no-map;
+			qcom,label = <0x4F>;
+		};
+
 		cp_pixel_mem: cp_pixel_region {
 			no-map;
 			qcom,target-vmid = <0xa>;
@@ -376,7 +382,6 @@
 				0x0 0x421000 0x0 0x421000 0x0 0x1000 0x0
 				/* Compute L0 IPCC region */
 				0x0 0x461000 0x0 0x461000 0x0 0x1000 0x0
-				0x0 0x1fd8000 0x0 0x1fd8000 0x0 0x1000 0x1
 				0x0 0x1fd9000 0x0 0x1fd9000 0x0 0x1000 0x3
 				0x0 0x1fdd000 0x0 0x1fdd000 0x0 0x1000 0x3
 				0x0 0x1fdb000 0x0 0x1fdb000 0x0 0x1000 0x0
@@ -828,7 +833,7 @@
 				vdevice-type = "virtio-mmio";
 				patch = "/virtio_blk_userdata";
 				peer-default;
-				vqs-num = <0x1>;
+				vqs-num = <0x4>;
 				push-compatible = "virtio,mmio";
 				sync-reset;
 				dma-coherent;
@@ -844,7 +849,7 @@
 				vdevice-type = "virtio-mmio";
 				patch = "/virtio_blk_super";
 				peer-default;
-				vqs-num = <0x1>;
+				vqs-num = <0x4>;
 				push-compatible = "virtio,mmio";
 				sync-reset;
 				dma-coherent;
@@ -1379,7 +1384,7 @@
 		iommus = <&pcie_smmu 0x00 0x7f>;
 		iommu-map = <0x0 &pcie_smmu 0x0000 0x1>,
 			<0x100 &pcie_smmu 0x0001 0x1>;
-
+		qcom,iommu-dma = "atomic";
 		status = "ok";
 	};
 
@@ -1564,6 +1569,7 @@
 		interrupts = <IPCC_CLIENT_APSS
 				IPCC_COMPUTE_L0_SIGNAL_MSG
 				IRQ_TYPE_EDGE_RISING>;
+		memory-region = <&ipc_shared_mem>;
 	};
 
 	ipcc_self_ping_apss_cl0_ack: ipcc-self-ping-apss_cl0_ack {
@@ -1574,6 +1580,7 @@
 		interrupts = <IPCC_CLIENT_APSS
 				IPCC_COMPUTE_L0_SIGNAL_ACK
 				IRQ_TYPE_EDGE_RISING>;
+		memory-region = <&ipc_shared_mem>;
 	};
 
 	ipcc_self_ping_adsp_cl0: ipcc-self-ping-adsp_cl0 {
@@ -1584,6 +1591,7 @@
 		interrupts = <IPCC_CLIENT_LPASS
 				IPCC_COMPUTE_L0_SIGNAL_MSG
 				IRQ_TYPE_EDGE_RISING>;
+		memory-region = <&ipc_shared_mem>;
 	};
 
 	ipcc_self_ping_adsp_cl0_ack: ipcc-self-ping-adsp_cl0_ack {
@@ -1594,6 +1602,7 @@
 		interrupts = <IPCC_CLIENT_LPASS
 				IPCC_COMPUTE_L0_SIGNAL_ACK
 				IRQ_TYPE_EDGE_RISING>;
+		memory-region = <&ipc_shared_mem>;
 	};
 
 	ipcc_self_ping_gpdsp0_cl0: ipcc-self-ping-gpdsp0_cl0 {
@@ -1604,6 +1613,7 @@
 		interrupts = <IPCC_CLIENT_GPDSP0
 				IPCC_COMPUTE_L0_SIGNAL_MSG
 				IRQ_TYPE_EDGE_RISING>;
+		memory-region = <&ipc_shared_mem>;
 	};
 
 	ipcc_self_ping_gpdsp0_cl0_ack: ipcc-self-ping-gpdsp0_cl0_ack {
@@ -1614,6 +1624,7 @@
 		interrupts = <IPCC_CLIENT_GPDSP0
 				IPCC_COMPUTE_L0_SIGNAL_ACK
 				IRQ_TYPE_EDGE_RISING>;
+		memory-region = <&ipc_shared_mem>;
 	};
 
 	ipcc_self_ping_gpdsp1_cl0: ipcc-self-ping-gpdsp1_cl0 {
@@ -1624,6 +1635,7 @@
 		interrupts = <IPCC_CLIENT_GPDSP1
 				IPCC_COMPUTE_L0_SIGNAL_MSG
 				IRQ_TYPE_EDGE_RISING>;
+		memory-region = <&ipc_shared_mem>;
 	};
 
 	ipcc_self_ping_gpdsp1_cl0_ack: ipcc-self-ping-gpdsp1_cl0_ack {
@@ -1634,6 +1646,7 @@
 		interrupts = <IPCC_CLIENT_GPDSP1
 				IPCC_COMPUTE_L0_SIGNAL_ACK
 				IRQ_TYPE_EDGE_RISING>;
+		memory-region = <&ipc_shared_mem>;
 	};
 
 	qcom_rng_ee3: qrng@10dc000 {
@@ -1961,7 +1974,7 @@
 	compatible = "qcom,sa8255p-geni-se-qup";
 	reg = <0x9c0000 0x1000>;
 	iommus = <&apps_smmu 0x418 0x0>;
-	qcom,iommu-dma = "default";
+	qcom,iommu-dma = "fastmap";
 	status = "ok";
 };
 

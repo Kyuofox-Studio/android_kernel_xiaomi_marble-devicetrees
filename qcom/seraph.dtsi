@@ -692,6 +692,13 @@
 			qcom,glinkpkt-dev-name = "glink_pkt_bt_gatt_offload_chnl";
 			qcom,glinkpkt-enable-ch-close;
 		};
+
+		qcom,glinkpkt-lpai-display-ctrl {
+			qcom,glinkpkt-edge = "lpass";
+			qcom,glinkpkt-ch-name = "lpai_display_ctrl_chnl";
+			qcom,glinkpkt-dev-name = "glink_pkt_lpai_display_ctrl";
+			qcom,glinkpkt-enable-ch-close;
+		};
 	};
 
 	memtimer: timer@17420000 {
@@ -1218,7 +1225,7 @@
 		#address-cells = <1>;
 		#size-cells = <1>;
 		ranges;
-		reg = <0x1901C000 0x1000>;
+		reg = <0x1901BE00 0x1200>;
 		reg-names = "mem-base";
 		mboxes = <&cpucp 2>;
 
@@ -1314,7 +1321,7 @@
 	};
 
 	cpuss-sleep-stats@17800054 {
-		compatible = "qcom,cpuss-sleep-stats-v4";
+		compatible = "qcom,cpuss-sleep-stats-v5";
 		reg = <0x17800054 0x4>, <0x17810054 0x4>, <0x17820054 0x4>,
 		      <0x17830054 0x4>, <0x17840054 0x4>, <0x17880098 0x4>,
 		      <0x178c0000 0x10000>;
