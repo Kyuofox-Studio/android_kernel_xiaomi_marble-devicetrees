@@ -7,7 +7,6 @@
 	msm_vidc: qcom,vidc@aa00000 {
 		compatible = "qcom,sm8450-vidc";
 		status = "okay";
-		pas-id = <9>;
 
 		/* IOMMU Config */
 		#address-cells = <1>;
@@ -17,8 +16,8 @@
 		interrupts = <GIC_SPI 174 IRQ_TYPE_LEVEL_HIGH>;
 
 		/* Supply */
-		iris-ctl-supply = <&video_cc_mvs0c_gdsc>;
-		vcodec-supply = <&video_cc_mvs0_gdsc>;
+		venus-supply = <&video_cc_mvs0c_gdsc>;
+		vcodec0-supply = <&video_cc_mvs0_gdsc>;
 
 		/* Clocks */
 		clocks = <&gcc GCC_VIDEO_AXI0_CLK>,
@@ -26,9 +25,9 @@
 			 <&videocc VIDEO_CC_MVS0_CLK>,
 			 <&videocc VIDEO_CC_MVS0_CLK_SRC>;
 		clock-names =
-			 "gcc_video_axi0",
-			 "core_clk",
-			 "vcodec_clk",
+			 "bus",
+			 "core",
+			 "vcodec_core",
 			 "video_cc_mvs0_clk_src";
 
 		/* Bus Interconnects */

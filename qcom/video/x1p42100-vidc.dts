@@ -16,6 +16,6 @@
 / {
 	model = "Qualcomm Technologies, Inc. x1p42100";
 	compatible = "qcom,x1p42100";
-	qcom,msm-id = <635 0x10000>, <635 0x20000>;
+	qcom,msm-id = <635 0x10000>, <635 0x20000>, <799 0x10000>;
 	qcom,board-id = <0 0>;
 };

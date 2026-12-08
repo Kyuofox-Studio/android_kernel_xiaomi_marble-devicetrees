@@ -95,7 +95,7 @@
 			memory-region = <&iommu_region_partition>;
 			qcom,iommu-faults = "non-fatal";
 			qcom,iova-best-fit;
-			qcom,iova-max-align-shift = <8>; /* 1 MB */
+			qcom,iova-max-align-shift = <9>; /* 2 MB */
 			qcom,secure-context-bank;
 		};
 
@@ -105,7 +105,7 @@
 			memory-region = <&iommu_region_partition>;
 			qcom,iommu-faults = "non-fatal";
 			qcom,iova-best-fit;
-			qcom,iova-max-align-shift = <8>; /* 1 MB */
+			qcom,iova-max-align-shift = <9>; /* 2 MB */
 			qcom,secure-context-bank;
 		};
 
@@ -115,7 +115,7 @@
 			memory-region = <&iommu_region_partition>;
 			qcom,iommu-faults = "non-fatal";
 			qcom,iova-best-fit;
-			qcom,iova-max-align-shift = <8>; /* 1 MB */
+			qcom,iova-max-align-shift = <9>; /* 2 MB */
 			qcom,secure-context-bank;
 		};
 	};
