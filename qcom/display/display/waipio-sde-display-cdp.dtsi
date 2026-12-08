@@ -291,6 +291,7 @@
 	pinctrl-2 = <&lcd_backlight_ctrl_default>;
 	avee-supply = <&display_panel_avee>;
 	avdd-supply = <&display_panel_avdd>;
+	pwms = <&pm8350c_pwm_2 3 0>;
 	qcom,avdd-regulator-gpio = <&tlmm 64 0>;
 	qcom,dsi-default-panel = <&dsi_r66451_amoled_cmd>;
 };
