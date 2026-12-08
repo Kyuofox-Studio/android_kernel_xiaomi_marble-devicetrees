@@ -205,7 +205,7 @@
 			/* For compute +15 deep PF */
 			<0x2160 0x41f 0x303>;
 
-	/*	anoc_1_tbu: anoc_1_tbu@151d1000 {
+		anoc_1_tbu: anoc_1_tbu@151d1000 {
 			compatible = "qcom,qsmmuv500-tbu";
 			reg = <0x151d1000 0x1000>,
 				<0x151ce200 0x8>;
@@ -215,6 +215,7 @@
 					&config_noc SLAVE_IMEM_CFG>;
 			qcom,active-only;
 			qcom,micro-idle;
+			qcom,iova-width = <36>;
 		};
 
 		anoc_2_tbu: anoc_2_tbu@151d5000 {
@@ -227,6 +228,7 @@
 					&config_noc SLAVE_IMEM_CFG>;
 			qcom,active-only;
 			qcom,micro-idle;
+			qcom,iova-width = <36>;
 		};
 
 		mnoc_hf_0_tbu: mnoc_hf_0_tbu@151d9000 {
@@ -241,6 +243,7 @@
 					&mc_virt SLAVE_EBI1>;
 			qcom,active-only;
 			qcom,micro-idle;
+			qcom,iova-width = <32>;
 		};
 
 		mnoc_hf_1_tbu: mnoc_hf_1_tbu@151dd000 {
@@ -255,6 +258,7 @@
 					&mc_virt SLAVE_EBI1>;
 			qcom,active-only;
 			qcom,micro-idle;
+			qcom,iova-width = <32>;
 		};
 
 		compute_1_tbu: compute_1_tbu@151e1000 {
@@ -267,6 +271,7 @@
 					&mc_virt SLAVE_EBI1>;
 			qcom,active-only;
 			qcom,micro-idle;
+			qcom,iova-width = <32>;
 		};
 
 		compute_0_tbu: compute_0_tbu@151e5000 {
@@ -279,6 +284,7 @@
 					&mc_virt SLAVE_EBI1>;
 			qcom,active-only;
 			qcom,micro-idle;
+			qcom,iova-width = <32>;
 		};
 
 		lpass_tbu: lpass_tbu@151e9000 {
@@ -291,6 +297,7 @@
 					&mc_virt SLAVE_EBI1>;
 			qcom,active-only;
 			qcom,micro-idle;
+			qcom,iova-width = <32>;
 		};
 
 		pcie_tbu: pcie_tbu@151ed000 {
@@ -303,6 +310,7 @@
 					&mc_virt SLAVE_EBI1>;
 			qcom,active-only;
 			qcom,micro-idle;
+			qcom,iova-width = <36>;
 		};
 
 		sf_0_tbu: sf_0_tbu@151f1000 {
@@ -317,6 +325,7 @@
 					&mc_virt SLAVE_EBI1>;
 			qcom,active-only;
 			qcom,micro-idle;
+			qcom,iova-width = <32>;
 		};
 
 		sf_1_tbu: sf_1_tbu@151f5000 {
@@ -331,6 +340,7 @@
 					&mc_virt SLAVE_EBI1>;
 			qcom,active-only;
 			qcom,micro-idle;
+			qcom,iova-width = <32>;
 		};
 
 		mnoc_hf_2_tbu: mnoc_hf_1_tbu@151f9000 {
@@ -345,6 +355,7 @@
 					&mc_virt SLAVE_EBI1>;
 			qcom,active-only;
 			qcom,micro-idle;
+			qcom,iova-width = <32>;
 		};
 
 		mnoc_hf_3_tbu: mnoc_hf_3_tbu@151fd000 {
@@ -359,7 +370,8 @@
 					&mc_virt SLAVE_EBI1>;
 			qcom,active-only;
 			qcom,micro-idle;
-		};*/
+			qcom,iova-width = <32>;
+		};
 	};
 
 	dma_dev@0x0 {
@@ -396,7 +408,6 @@
 		usecase4_apps_secure {
 			compatible = "qcom,iommu-debug-usecase";
 			iommus = <&apps_smmu 0x400 0x0>;
-			qcom,iommu-dma = "atomic";
 			qcom,iommu-vmid = <0xA>; /* VMID_CP_PIXEL */
 		};
 

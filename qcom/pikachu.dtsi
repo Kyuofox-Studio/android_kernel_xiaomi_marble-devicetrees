@@ -585,6 +585,13 @@
 				qcom,glink-channels = "dhms_mcu0";
 				qcom,intents = <0x400 20>;
 			};
+
+			qcom,glinkpkt-lmcu-aisw-0 {
+				qcom,glink-channels = "aisw_0";
+				qcom,intents = <0x4000 10
+						0x2000 3
+						0x3E8  7>;
+			};
 		};
 	};
 
@@ -844,6 +851,13 @@
 			qcom,glinkpkt-edge = "lmcu";
 			qcom,glinkpkt-ch-name = "qsh_drc_1_5";
 			qcom,glinkpkt-dev-name = "glinkpkt_lmcu_qsh_drc_1_5";
+			qcom,glinkpkt-enable-ch-close;
+		};
+
+		qcom,glinkpkt-lmcu-aisw-0 {
+			qcom,glinkpkt-edge = "lmcu";
+			qcom,glinkpkt-ch-name = "aisw_0";
+			qcom,glinkpkt-dev-name = "glinkpkt_lmcu_aisw_0";
 			qcom,glinkpkt-enable-ch-close;
 		};
 	};
@@ -1150,9 +1164,7 @@
 					<  691200 250000 >,
 					<  960000 350000 >,
 					< 1113600 533000 >,
-					< 1497600 600000 >,
 					< 1747200 600000 >,
-					< 1843200 710670 >,
 					< 2016000 710670 >;
 				qcom,sampling-enabled;
 			};
@@ -1243,7 +1255,7 @@
 		#address-cells = <1>;
 		#size-cells = <1>;
 		ranges;
-		reg = <0x1901C040 0xFC0>, <0x1901C000 0x40>;
+		reg = <0x1901BE40 0x11C0>, <0x1901BE00 0x40>;
 		reg-names = "mem-base", "buff-fill-base";
 
 		bwprof_ddr: ddr {
@@ -1581,6 +1593,7 @@
 		qcom,bam-ee = <0>;
 		qcom,smmu-s1-enable;
 		qcom,no-clock-support;
+		qcom,no-clk-gating;
 		interconnect-names = "data_path";
 		interconnects = <&system_noc MASTER_CRYPTO &mc_virt SLAVE_EBI1>;
 		iommus = <&apps_smmu 0x0080 0x0>,
@@ -1643,6 +1656,12 @@
 		tmecrashdump-address-offset = <0x81CA0000>;
 	};
 
+	qcom,power-state {
+		compatible = "qcom,power-state";
+		qcom,subsys-name = "cdsp", "lpass", "soccp";
+		qcom,rproc-handle = <&cdsp_pas>, <&adsp_pas>, <&soccp_pas>;
+	};
+
 	tlmm: pinctrl@f000000 {
 		compatible = "qcom,pikachu-tlmm";
 		reg = <0xF000000 0x1000000>;
@@ -1662,6 +1681,7 @@
 		interrupts = <GIC_SPI 266 IRQ_TYPE_LEVEL_HIGH>;
 		cap-based-alloc-and-pwr-collapse;
 		qcom,sct-initialized;
+		ranges;
 
 		llcc-perfmon {
 			compatible = "qcom,llcc-perfmon";
@@ -2436,7 +2456,8 @@
 
 	gic-interrupt-router {
 		compatible = "qcom,gic-intr-routing";
-		qcom,gic-class0-cpus = <&CPU0 &CPU1 &CPU2 &CPU3>;
+		qcom,gic-class0-cpus = <&CPU0 &CPU1>;
+		qcom,gic-class1-cpus = <&CPU2 &CPU3>;
 	};
 
 	cpu_pmu: cpu-pmu {
@@ -2491,6 +2512,13 @@
 			qcom,smem-id = <686>;
 			qcom,smem-host = <2>;
 		};
+	};
+
+	kryo-erp {
+		compatible = "arm,arm64-kryo-cpu-erp";
+		interrupts = <GIC_PPI 0 IRQ_TYPE_LEVEL_HIGH>,
+			     <GIC_SPI 35 IRQ_TYPE_LEVEL_HIGH>;
+		interrupt-names = "l1-l2-faultirq","l3-scu-faultirq";
 	};
 
 	adsp_pas: remoteproc-adsp@33C00000 {
@@ -2856,7 +2884,7 @@
 	ramoops_mem: ramoops_region {
 		alloc-ranges = <0x0 0x80000000 0x1 0x80000000>;
 		size = <0x0 0x200000>;
-		no-map;
+		reusable;
 	};
 
 	kinfo_mem: debug_kinfo_region {

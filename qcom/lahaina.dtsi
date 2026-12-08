@@ -621,6 +621,9 @@ soc: soc { };
 	ranges = <0 0 0 0xffffffff>;
 	compatible = "simple-bus";
 
+	disp_rdump_region@e1000000 {
+	};
+
 	psci {
 		compatible = "arm,psci-1.0";
 		method = "smc";
@@ -764,7 +767,6 @@ soc: soc { };
 		dmas = <&slimbam 3>, <&slimbam 4>;
 		dma-names = "rx", "tx";
 		iommus = <&apps_smmu 0x1826 0x0>;
-		qcom,wait_for_adsp_up;
 		#address-cells = <1>;
 		#size-cells = <0>;
 		status = "okay";
@@ -2260,9 +2262,7 @@ soc: soc { };
 				< 1555000 >,
 				< 1708000 >,
 				< 2092000 >,
-				< 2133000 >,
-				< 2736000 >,
-				< 3196000 >;
+				< 2133000 >;
 		};
 
 		ddr5 {

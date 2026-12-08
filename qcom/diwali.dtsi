@@ -32,7 +32,7 @@
 	chosen: chosen {
 		stdout-path = "serial0:115200n8";
 
-		bootargs = "printk.devmsg=on android_arch_task_struct_size=512 console=ttyMSM0,115200n8 loglevel=6 log_buf_len=256K kernel.panic_on_rcu_stall=1 loop.max_part=7 pcie_ports=compat msm_rtb.filter=0x237 allow_mismatched_32bit_el0 kasan=off rcupdate.rcu_expedited=1 rcu_nocbs=0-7 ftrace_dump_on_oops pstore.compress=none kpti=0 swiotlb=noforce cgroup.memory=nokmem,nosocket cpufreq.default_governor=performance page_poison=on kswapd_per_node=2 fsa4480_i2c.async_probe=1 can.stats_timer=0 allow_file_spec_access disable_dma32=on";
+        		bootargs = "console=ttyMSM0,115200n8 loglevel=6 kpti=0 log_buf_len=256K kernel.panic_on_rcu_stall=1 swiotlb=noforce loop.max_part=7 cgroup.memory=nokmem,nosocket pcie_ports=compat service_locator.enable=1 msm_rtb.filter=0x237 allow_mismatched_32bit_el0 cpufreq.default_governor=performance pelt=8 kasan=off rcupdate.rcu_expedited=1 rcu_nocbs=0-7 irqaffinity=0-3 ftrace_dump_on_oops pstore.compress=none fsa4480_i2c.async_probe=1 can.stats_timer=0 slub_debug=- allow_file_spec_access android_arch_task_struct_size=512 page_poison=on kswapd_per_node=2 disable_dma32=on";
 	};
 
 	memory { device_type = "memory"; reg = <0 0 0 0>; };
@@ -474,6 +474,12 @@
 		alignment = <0x0 0x400000>;
 		size = <0x0 0x1000000>;
 	};
+
+	kinfo_mem: debug_kinfo_region {
+		alloc-ranges = <0x0 0x00000000 0xffffffff 0xffffffff>;
+		size = <0x0 0x1000>;
+		no-map;
+	};
 };
 #include "diwali-walt.dtsi"
 &soc {
@@ -637,8 +643,9 @@
 		tuivm {
 			qcom,label = <0x08>;
 			qcom,vmid = <45>;
-			tlmm-vm-gpio-list = <&tlmm 0 0 &tlmm 1 0 &tlmm 2 0
-					&tlmm 3 0 &tlmm 17 0 &tlmm 51 0x2008>;
+			tlmm-vm-gpio-list = <&tlmm 42 0 &tlmm 168 0 &tlmm 148 0 &tlmm 4 0
+					&tlmm 82 0 &tlmm 0 0 &tlmm 1 0 &tlmm 2 0 &tlmm 3 0
+					&tlmm 17 0 &tlmm 51 0>;
 		};
 	};
 
@@ -1527,6 +1534,11 @@
 		interrupts = <GIC_PPI 7 IRQ_TYPE_LEVEL_HIGH>;
 	};
 
+	google,debug-kinfo {
+		compatible = "google,debug-kinfo";
+		memory-region = <&kinfo_mem>;
+	};
+
 	vendor_hooks: qcom,cpu-vendor-hooks {
 		compatible = "qcom,cpu-vendor-hooks";
 	};
@@ -2161,6 +2173,7 @@
 						0x4400 2>;
 			};
 
+
 			qcom,msm_cdsprm_rpmsg {
 				compatible = "qcom,msm-cdsprm-rpmsg";
 				qcom,glink-channels = "cdsprmglink-apps-dsp";
@@ -2549,7 +2562,7 @@
 			<75000000 403000000>,
 			<0 0>,
 			<0 0>,
-			<75000000 600000000>,
+			<75000000 403000000>,
 			<75000000 600000000>,
 			<0 0>,
 			<0 0>,
@@ -2571,16 +2584,6 @@
 		dma-coherent;
 		qcom,max-cpus = <8>;
 		qcom,cluster-mask = <0x0f 0x70 0x80>;
-
-		/* Multilevel clock scaling support for higher ufs clock freq */
-		multi-level-clk-scaling-support;
-		axi-turbo-clk-freq = <403000000>;
-		axi-turbo-l1-clk-freq = <403000000>;
-		ice-turbo-clk-freq = <600000000>;
-		ice-turbo-l1-clk-freq = <600000000>;
-		unipro-turbo-clk-freq = <600000000>;
-		unipro-turbo-l1-clk-freq = <600000000>;
-
 
 		/* CGC bit needs to disable fot target supporting higher ufs clock freq */
 		disable-cgc;
@@ -2709,6 +2712,7 @@
 		restrict-access;
 	};
 
+
 	mhi_qrtr_cnss {
 		compatible = "qcom,qrtr-mhi";
 		qcom,dev-id = <0x1103>;
@@ -2716,11 +2720,11 @@
 		qcom,low-latency;
 	};
 
-	spmi_arb: spmi@c400000 {
+	spmi_arb: spmi: spmi@c400000 {
 		compatible = "qcom,waipio-spmi-pmic-arb","qcom,x1e80100-spmi-pmic-arb";
-		reg = <0xc400000 0x3000>,    /* core   - shared */
-		      <0xc500000 0x400000>,  /* chnls  - shared */
-		      <0xc440000 0x80000>;   /* obsrvr - shared */
+		reg = <0xc400000 0x3000>,
+		      <0xc500000 0x400000>,
+		      <0xc440000 0x80000>;
 		reg-names = "core", "chnls", "obsrvr";
 		qcom,channel = <0>;
 		qcom,ee = <0>;
@@ -2729,32 +2733,27 @@
 		ranges;
 
 		spmi_bus: spmi0_bus: spmi@c42d000 {
-			reg = <0xc42d000 0x4000>,  /* cnfg - bus0 */
-			      <0xc4c0000 0x10000>; /* intr - bus0 */
+			reg = <0xc42d000 0x4000>,
+			      <0xc4c0000 0x10000>;
 			reg-names = "cnfg", "intr";
-			qcom,bus-id = <0>;
 			interrupts-extended = <&pdc 1 IRQ_TYPE_LEVEL_HIGH>;
 			interrupt-names = "periph_irq";
 			interrupt-controller;
 			#interrupt-cells = <4>;
 			#address-cells = <2>;
 			#size-cells = <0>;
-			cell-index = <0>;
 		};
 
 		spmi1_bus: spmi@c432000 {
-			reg = <0xc432000 0x4000>,  /* cnfg - bus1 */
-			      <0xc4d0000 0x10000>; /* intr - bus1 */
+			reg = <0xc432000 0x4000>,
+			      <0xc4d0000 0x10000>;
 			reg-names = "cnfg", "intr";
-			qcom,bus-id = <1>;
 			interrupts-extended = <&pdc 3 IRQ_TYPE_LEVEL_HIGH>;
 			interrupt-names = "periph_irq";
 			interrupt-controller;
 			#interrupt-cells = <4>;
 			#address-cells = <2>;
 			#size-cells = <0>;
-			cell-index = <0>;
-			depends-on-supply = <&spmi0_bus>;
 		};
 	};
 

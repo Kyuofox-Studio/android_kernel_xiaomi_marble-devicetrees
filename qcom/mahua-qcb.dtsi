@@ -5,9 +5,61 @@
 
 #include <dt-bindings/clock/qcom,glymur-gcc.h>
 #include "mahua-pmic-overlay.dtsi"
+#include "mahua-thermal-overlay.dtsi"
+#include <dt-bindings/pinctrl/qcom,pmic-gpio.h>
 
 &soc {
+	regulator_usb3_vbus: regulator-usb3-vbus {
+		compatible = "regulator-fixed";
+		regulator-name = "VREG_USB3_VBUS";
+		gpio = <&pmh0104_l_e1_gpios 6 GPIO_ACTIVE_HIGH>;
+		pinctrl-0 = <&usb3_vbus_en>;
+		pinctrl-names = "default";
+		enable-active-high;
+		regulator-always-on;
+	};
 
+	regulator_usb5_vbus: regulator-usb5-vbus {
+		compatible = "regulator-fixed";
+		regulator-name = "VREG_USB5_VBUS";
+		gpio = <&pmh0104_l_e1_gpios 8 GPIO_ACTIVE_HIGH>;
+		pinctrl-0 = <&usb5_vbus_en>;
+		pinctrl-names = "default";
+		enable-active-high;
+		regulator-always-on;
+	};
+
+	regulator_usb6_vbus: regulator-usb6-vbus {
+		compatible = "regulator-fixed";
+		regulator-name = "VREG_USB6_VBUS";
+		gpio = <&tlmm 105 GPIO_ACTIVE_HIGH>;
+		pinctrl-0 = <&usb6_vbus_en>;
+		pinctrl-names = "default";
+		enable-active-high;
+		regulator-always-on;
+	};
+};
+
+&pmh0104_l_e1_gpios {
+	usb3_vbus_en: usb3-vbus-en-state {
+		pins = "gpio6";
+		function = "normal";
+		qcom,drive-strength = <PMIC_GPIO_STRENGTH_HIGH>;
+		input-disable;
+		output-enable;
+		output-high;
+		power-source = <0>;
+	};
+
+	usb5_vbus_en: usb5-vbus-en-state {
+		pins = "gpio8";
+		function = "normal";
+		qcom,drive-strength = <PMIC_GPIO_STRENGTH_HIGH>;
+		input-disable;
+		output-enable;
+		output-high;
+		power-source = <0>;
+	};
 };
 
 &smb2370_l_e2 {
@@ -75,6 +127,35 @@
 			};
 		};
 	};
+
+	connector@1 {
+		compatible = "usb-c-connector";
+		reg = <1>;
+
+		power-role = "dual";
+		data-role = "dual";
+
+		ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@0 {
+				reg = <0>;
+
+				pmic_glink_hs_in1: endpoint {
+					remote-endpoint = <&usb_ss1_dwc3_hs>;
+				};
+			};
+
+			port@1 {
+				reg = <1>;
+
+				pmic_glink_ss_in1: endpoint {
+					remote-endpoint = <&usb_ss1_qmpphy_out>;
+				};
+			};
+		};
+	};
 };
 
 &smb2370_0_eusb2_repeater {
@@ -94,11 +175,7 @@
 
 &usb_ss0 {
 	status = "okay";
-};
-
-&dwc3_0 {
-	dr_mode = "peripheral";
-	maximum-speed = "high-speed";
+	usb-role-switch;
 };
 
 &usb_ss0_qmpphy_out {
@@ -109,14 +186,54 @@
 	remote-endpoint = <&pmic_glink_hs_in>;
 };
 
+&smb2370_1_eusb2_repeater {
+	status = "okay";
+	vdd18-supply = <&L15B_E0>;
+	vdd3-supply = <&L7B_E0>;
+};
+
+&usb2_phy_1 {
+	phys = <&smb2370_1_eusb2_repeater>;
+	status = "okay";
+};
+
+&usb3_phy_1 {
+	status = "okay";
+};
+
+&usb_ss1 {
+	status = "okay";
+	usb-role-switch;
+};
+
+&usb_ss1_qmpphy_out {
+	remote-endpoint = <&pmic_glink_ss_in1>;
+};
+
+&usb_ss1_dwc3_hs {
+	remote-endpoint = <&pmic_glink_hs_in1>;
+};
+
+&usb2_phy_2 {
+	status = "disabled";
+};
+
+&usb3_phy_2 {
+	status = "disabled";
+};
+
+&usb_ss2 {
+	status = "disabled";
+};
+
 &ufsphy_mem {
-	vdda-phy-supply = <&pm_f10_c_l1>;
+	vdda-phy-supply = <&pm_f10_f_l1_e1>;
 	vdda-phy-max-microamp = <215800>;
 
 	vdda-pll-supply = <&pm_f10_f_l4_e1>;
 	vdda-pll-max-microamp = <18340>;
 
-	vdda-qref-supply = <&pm_f10_f_l1_e1>;
+	vdda-qref-supply = <&pm_f10_f_l2_e1>;
 	vdda-qref-max-microamp = <30000>;
 
 	vdda-refgen-supply = <&pm_f10_c_l1>;
@@ -136,7 +253,7 @@
 	vccq-supply = <&pmh0101_l12>;
 	vccq-max-microamp = <1200000>;
 
-	qcom,vddp-ref-clk-supply = <&pm_f10_f_l1_e1>;
+	qcom,vddp-ref-clk-supply = <&pmh0101_l11>;
 	qcom,vddp-ref-clk-max-microamp = <850>;
 
 	qcom,vccq-parent-supply = <&pm_f10_f_s7>;
@@ -185,3 +302,127 @@
 	periph-7c4-supply = <&L4H>;
 	periph-b9b-supply = <&S1L>;
 };
+
+&tlmm {
+	eusb3_reset_n: eusb3-reset-n-state {
+		pins = "gpio8";
+		function = "gpio";
+		drive-strength = <2>;
+		bias-disable;
+		output-low;
+	};
+
+	eusb5_reset_n: eusb5-reset-n-state {
+		pins = "gpio184";
+		function = "gpio";
+		drive-strength = <2>;
+		bias-disable;
+		output-low;
+	};
+
+	eusb6_reset_n: eusb6-reset-n-state {
+		pins = "gpio9";
+		function = "gpio";
+		drive-strength = <2>;
+		bias-disable;
+		output-low;
+	};
+
+	usb6_vbus_en: usb6-vbus-en-state {
+		pins = "gpio105";
+		function = "gpio";
+		drive-strength = <2>;
+		bias-disable;
+	};
+};
+
+&qupv3_se5_i2c {
+	clock-frequency = <400000>;
+
+	status = "okay";
+
+	eusb3_repeater: redriver@43 {
+		compatible = "nxp,ptn3222";
+		reg = <0x43>;
+
+		vdd3v3-supply = <&L8B_E0>;
+		vdd1v8-supply = <&L15B_E0>;
+
+		reset-gpios = <&tlmm 8 GPIO_ACTIVE_LOW>;
+
+		pinctrl-0 = <&eusb3_reset_n>;
+		pinctrl-names = "default";
+
+		#phy-cells = <0>;
+	};
+
+	eusb5_repeater: redriver@4f {
+		compatible = "nxp,ptn3222";
+		reg = <0x4f>;
+
+		vdd3v3-supply = <&L8B_E0>;
+		vdd1v8-supply = <&L15B_E0>;
+
+		reset-gpios = <&tlmm 184 GPIO_ACTIVE_LOW>;
+
+		pinctrl-0 = <&eusb5_reset_n>;
+		pinctrl-names = "default";
+
+		#phy-cells = <0>;
+	};
+
+	eusb6_repeater: redriver@47 {
+		compatible = "nxp,ptn3222";
+		reg = <0x47>;
+
+		vdd3v3-supply = <&L8B_E0>;
+		vdd1v8-supply = <&L15B_E0>;
+
+		reset-gpios = <&tlmm 9 GPIO_ACTIVE_LOW>;
+
+		pinctrl-0 = <&eusb6_reset_n>;
+		pinctrl-names = "default";
+
+		#phy-cells = <0>;
+	};
+};
+
+&usb_mp_hsphy0 {
+	phys = <&eusb3_repeater>;
+	status = "okay";
+};
+
+&usb_mp_hsphy1 {
+	phys = <&eusb5_repeater>;
+	status = "okay";
+};
+
+&usb_mp_qmpphy0 {
+	status = "okay";
+};
+
+&usb_mp_qmpphy1 {
+	status = "okay";
+};
+
+&usb_mp {
+	status = "okay";
+};
+
+&usb2_phy_4 {
+	phys = <&eusb6_repeater>;
+	status = "okay";
+};
+
+&usb4 {
+	status = "okay";
+};
+
+&usb_audio_qmi_dev {
+	status = "okay";
+};
+
+&pcie5 {
+	status = "disabled";
+};
+

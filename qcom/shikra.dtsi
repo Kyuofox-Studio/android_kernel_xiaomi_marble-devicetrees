@@ -967,6 +967,13 @@
 		interrupt-names = "smp2p-sleepstate-in";
 	};
 
+	qcom,qrtr-mhi-cnss {
+		compatible = "qcom,qrtr-mhi";
+		qcom,dev-id = <0x1112>;
+		qcom,net-id = <1>;
+		qcom,low-latency;
+	};
+
 	apcs: syscon@f400000 {
 		compatible = "syscon";
 		reg = <0xf400000 0x1000>;
@@ -3445,6 +3452,8 @@
 
 &i2c4 {
 	status = "ok";
+	qcom,touch-active = "goodix,gt928";
+	qcom,la-vm;
 	gt9xx-i2c@5d {
 		compatible = "goodix,gt928";
 		reg = <0x5d>;
@@ -3491,7 +3500,7 @@
 		qts,trusted-touch-mode = "vm_mode";
 		qts,touch-environment = "pvm";
 		qts,trusted-touch-type = "primary";
-		qts,trusted-touch-spi-irq = <267>;
+		qts,trusted-touch-spi-irq = <270>;
 		qts,trusted-touch-io-bases = <0x4a90000>;
 		qts,trusted-touch-io-sizes = <0x1000>;
 		qts,trusted-touch-vm-gpio-list = <&tlmm 12 0 &tlmm 13 0 &tlmm 76 0 &tlmm 85 0x2008>;

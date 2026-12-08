@@ -195,7 +195,7 @@
 				peer-default;
 				memory {
 					qcom,label = <0x8>;
-					qcom,mem-info-tag = <0x2>;
+					qcom,mem-info-tag = <0x3>;
 					allocate-base;
 				};
 			};
@@ -245,8 +245,9 @@
 	tlmm-vm-mem-access {
 		compatible = "qcom,tlmm-vm-mem-access";
 		depends-on-supply = <&tlmm>;
-		tlmm-vm-gpio-list = <&tlmm 0 0 &tlmm 1 0 &tlmm 2 0
-				&tlmm 3 0 &tlmm 17 0 &tlmm 51 0x2008>;
+		tlmm-vm-gpio-list = <&tlmm 42 0 &tlmm 168 0 &tlmm 148 0 &tlmm 4 0
+				&tlmm 82 0 &tlmm 0 0 &tlmm 1 0 &tlmm 2 0 &tlmm 3 0
+				&tlmm 17 0 &tlmm 51 0>;
 	};
 
 	vm_tlmm_irq: vm-tlmm-irq@0 {
@@ -272,7 +273,14 @@
 		interrupt-controller;
 		#interrupt-cells = <2>;
 		/* Valid pins */
-		gpios = /bits/ 16 <0 1 2 3 17 51>;
+		gpios = /bits/ 16 <42 168 148 4 82 0 1 2 3 17 51>;
+	};
+
+	tlmm-vm-test {
+		compatible = "qcom,tlmm-vm-test";
+		tlmm-vm-gpio-list = <&tlmm 42 0 &tlmm 168 0 &tlmm 148 0 &tlmm 4 0
+				&tlmm 82 0 &tlmm 0 0 &tlmm 1 0 &tlmm 2 0 &tlmm 3 0
+				&tlmm 17 0 &tlmm 51 0>;
 	};
 
 	qup_iommu_group: qup_common_iommu_group {
