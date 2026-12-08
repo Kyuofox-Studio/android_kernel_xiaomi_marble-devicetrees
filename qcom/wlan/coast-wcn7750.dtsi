@@ -159,7 +159,7 @@
 		vdd-1.8-io-supply = <&L4F>;
 		qcom,vdd-1.8-io-config = <1800000 1800000 0 0 0>;
 		vdd-1.2-io-supply = <&L9F>;
-		qcom,vdd-1.2-io-config = <1200000 1200000 0 0 0>;
+		qcom,vdd-1.2-io-config = <1200000 1200000 20000 0 0>;
 
 		qcom,smem-states = <&coast_wcn7750_smp2p_wlan_1_out 0>,
 				   <&smp2p_wlan_2_out 0>,
@@ -207,4 +207,16 @@
 
 	};
 
+	wlan_direct_link: qcom,icnss-direct-link {
+		compatible = "qcom,icnss-direct-link";
+		iommus = <&apps_smmu 0x0c0f 0x0>;
+		qcom,iommu-group = <&icnss2_direct_link_iommu_group0>;
+		memory-region = <&direct_link_iommu_region_partition>;
+		dma-coherent;
+
+		direct_link_iommu_region_partition: direct_link_iommu_region_partition {
+			iommu-addresses = <&wlan_direct_link 0x0 0x0 0x0 0xb0000000>,
+				<&wlan_direct_link 0x0 0xc0000000 0x0 0x40000000>;
+		};
+	};
 };

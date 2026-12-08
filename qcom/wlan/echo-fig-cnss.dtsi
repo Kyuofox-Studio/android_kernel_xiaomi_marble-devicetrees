@@ -102,27 +102,20 @@
 		caldb-rddm-reuse-supported;
 		qcom,same-dt-multi-dev;
 
-		cx-mode = <0>;
+		cx-mode = <2>;
 		vdd-wlan-io-supply = <&vreg_l6b_1p8>;
 		qcom,vdd-wlan-io-config = <1800000 1800000 30000 0 0>;
 		vdd-wlan-io12-supply = <&vreg_l15b_1p2>;
 		qcom,vdd-wlan-io12-config = <1200000 1200000 30000 0 0>;
-		vdd-wlan-cx-supply = <&vreg_s1k_0p9>;
-		qcom,vdd-wlan-cx-config = <892000 1000000 0 0 0>;
 		vdd-wlan-aon-supply = <&vreg_s7b_0p9>;
 		qcom,vdd-wlan-aon-config = <950000 1060000 0 0 0>;
 		vdd-wlan-rfa1-supply = <&vreg_s4b_1p8>;
 		qcom,vdd-wlan-rfa1-config = <1876000 2000000 0 0 0>;
 		vdd-wlan-rfa2-supply = <&vreg_s2b_1p2>;
 		qcom,vdd-wlan-rfa2-config = <1328000 1340000 0 0 0>;
+		cx-reg-name="s1k0";
 
 		qcom,qmp = <&aoss_qmp>;
-		qcom,pdc_init_table =
-			" {class: wlan_pdc, ss: bb, res: pdc, enable: 1}",
-			" {class: wlan_pdc, ss: bb, res: S1K0.v, upval: 890}",
-			" {class: wlan_pdc, ss: bb, res: S1K0.v, dwnval: 420}",
-			" {class: wlan_pdc, ss: bb, res: S1K0.e, enable: 1}";
-
 		cnss_cdev_apss: qcom,cnss_cdev1 {
 			#cooling-cells = <2>;
 		};
