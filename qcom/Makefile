@@ -167,6 +167,9 @@ canoe-overlays-dtb-$(CONFIG_ARCH_BOURTZI) += $(BOURTZI_BOARDS) $(NOAPQ_BOURTZI_B
 
 dtb-y += $(canoe-dtb-y) $(canoe-overlays-dtb-y)
 
+MARBLE_BASE_DTB := ukee.dtb
+MARBLE_BOARDS := marble-sm7475-pm8008-overlay.dtbo
+
 WAIPIO_BASE_DTB += waipio.dtb waipiop.dtb waipio-v2.dtb waipiop-v2.dtb
 WAIPIO_BOARDS += \
 		waipio-rumi-overlay.dtbo \
@@ -1395,6 +1398,10 @@ autogvm-overlays-dtb-$(CONFIG_ARCH_QTI_VM) += \
 dtb-y += $(autogvm-dtb-y)
 
 endif
+endif
+
+ifeq ($(CONFIG_MACH_XIAOMI_MARBLE),y)
+dtb-y := $(MARBLE_BASE_DTB) $(MARBLE_BOARDS)
 endif
 
 always-y        := $(dtb-y)

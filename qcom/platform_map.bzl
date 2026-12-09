@@ -1,4 +1,8 @@
 _platform_map = {
+    "marble": {
+        "dtb_list": [{"name": "ukee.dtb"}],
+        "dtbo_list": [{"name": "marble-sm7475-pm8008-overlay.dtbo"}],
+    },
     "autogvm": {
         "dtb_list": [
             # keep sorted
