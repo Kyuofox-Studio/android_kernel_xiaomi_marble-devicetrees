@@ -1,9 +1,32 @@
 #include "cape.dtsi"
+#include "data/cape-ipa.dtsi"
+#include "dsp/cape/ukee-fastrpc.dtsi"
+
+&remoteproc_adsp_glink {
+	/delete-node/ qcom,fastrpc;
+};
+
+&remoteproc_cdsp_glink {
+	/delete-node/ qcom,fastrpc;
+};
+
+&remoteproc_slpi_glink {
+	/delete-node/ qcom,fastrpc;
+};
+
 
 / {
 	model = "Qualcomm Technologies, Inc. Ukee SoC";
 	compatible = "qcom,ukee";
 	qcom,msm-id = <591 0x10000>;
+};
+
+&sde_dp {
+	status = "disabled";
+};
+
+&sde_dp_pll {
+	status = "disabled";
 };
 
 &reserved_memory {
@@ -19,6 +42,10 @@
 		no-map;
 		reg = <0x0 0xa6b80000 0x0 0x280000>;
 	};
+};
+
+&trust_ui_vm_mem {
+	/delete-property/ reg;
 };
 
 &msm_gpu {
@@ -327,6 +354,10 @@
 {
 	qcom,prime-mask = <0x70>;
 	qcom,silver-mask = <0x0f>;
+};
+
+&msm_vidc {
+	compatible = "qcom,sm7475-vidc", "qcom,sm8450-vidc";
 };
 
 &firmware {
