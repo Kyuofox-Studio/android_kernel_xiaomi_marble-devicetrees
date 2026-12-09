@@ -1500,6 +1500,12 @@ properties:
       fields in the supply entry, refer to the qcom,ctrl-supply-entries
       binding above.
 
+  xiaomi,legacy-dsc-timing:
+    type: boolean
+    description: |
+      Use 24-bit DSC transport timing on Xiaomi video panels initialized
+      this way by firmware, including panels configured for 10-bit DSC.
+
   qcom,mdss-dsc-version:
     description: >
       An 8 bit value indicates the DSC version supported by panel. Bits[0.3]
