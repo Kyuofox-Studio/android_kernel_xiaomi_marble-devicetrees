@@ -154,6 +154,30 @@ properties:
     minimum: 5
     maximum: 20475
 
+  qcom,lra-f0-min:
+    description: Minimum accepted bootloader-calibrated LRA frequency in Hz.
+    $ref: /schemas/types.yaml#/definitions/uint32
+    minimum: 49
+    maximum: 200000
+
+  qcom,lra-f0-max:
+    description: Maximum accepted bootloader-calibrated LRA frequency in Hz.
+    $ref: /schemas/types.yaml#/definitions/uint32
+    minimum: 49
+    maximum: 200000
+
+  qcom,lra-f0-default:
+    description: Fallback LRA frequency in Hz when the bootloader result is out of range.
+    $ref: /schemas/types.yaml#/definitions/uint32
+    minimum: 49
+    maximum: 200000
+
+  qcom,lra-f0-cal-count:
+    description: Fallback 10-bit RC clock calibration count.
+    $ref: /schemas/types.yaml#/definitions/uint32
+    minimum: 1
+    maximum: 1023
+
   qcom,drv-sig-shape:
     description: |
       LRA drive signal shape. See "WF_*" constants in
@@ -409,6 +433,18 @@ required:
 
 allOf:
   - if:
+      anyOf:
+        - required: [qcom,lra-f0-min]
+        - required: [qcom,lra-f0-max]
+        - required: [qcom,lra-f0-default]
+        - required: [qcom,lra-f0-cal-count]
+    then:
+      required:
+        - qcom,lra-f0-min
+        - qcom,lra-f0-max
+        - qcom,lra-f0-default
+        - qcom,lra-f0-cal-count
+  - if:
       properties:
         compatible:
           contains:
@@ -428,6 +464,10 @@ allOf:
     then:
       properties:
         qcom,lra-period-us: false
+        qcom,lra-f0-min: false
+        qcom,lra-f0-max: false
+        qcom,lra-f0-default: false
+        qcom,lra-f0-cal-count: false
         qcom,drv-sig-shape: false
         qcom,brake-sig-shape: false
         qcom,brake-sine-gain: false

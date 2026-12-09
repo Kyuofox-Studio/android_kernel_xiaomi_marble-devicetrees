@@ -41,6 +41,11 @@ properties:
     description:
       Interrupt name string.
 
+  qcom,wakeup-duration-ms:
+    description: Time to hold a wakeup source after the remote wakeup interrupt.
+    minimum: 1
+    default: 200
+
 required:
   - compatible
   - qcom,smem-states
