@@ -320,6 +320,11 @@
 		cap-based-alloc-and-pwr-collapse;
 	};
 
+	qcom,cam-cpas@ac13000 {
+		/delete-property/ sys-cache-names;
+		/delete-property/ sys-cache-uids;
+	};
+
 	ssc_sensors: qcom,msm-ssc-sensors {
 		compatible = "qcom,msm-ssc-sensors";
 		status = "ok";
