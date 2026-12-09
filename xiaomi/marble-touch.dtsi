@@ -85,6 +85,8 @@
 		goodix,panel-max-p = <4096>;
 		goodix,panel-id-gpio-a = <&tlmm 119 GPIO_ACTIVE_LOW>;
 		goodix,panel-id-gpio-b = <&tlmm 117 GPIO_ACTIVE_LOW>;
+		/* Keep the controller's configuration until the A/B mapping is verified. */
+		goodix,use-resident-firmware;
 		goodix,firmware-namea = "goodix_firmware_TM.bin";
 		goodix,firmware-nameb = "goodix_firmware_TM_Second.bin";
 		goodix,config-namea = "goodix_cfg_group_TM.bin";

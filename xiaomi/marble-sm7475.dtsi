@@ -8,6 +8,23 @@
 #include "camera/marble-sm7475-camera-sensor.dtsi"
 #include "marble-touch.dtsi"
 
+&ramoops_mem {
+	status = "disabled";
+};
+
+&qcom_ramoops {
+	status = "disabled";
+};
+
+&smp2p_sleepstate {
+	qcom,wakeup-duration-ms = <100>;
+};
+
+&battery_charger {
+	compatible = "xiaomi,marble-battery-charger";
+	qcom,shutdown-voltage = <3350>;
+};
+
 &nxp_eusb2_repeater {
 	qcom,param-override-seq = <0x61 0x08 0x00 0x07>;
 	qcom,param-override-seq-host = <0x62 0x08 0x10 0x07 0x01 0x0a>;
@@ -37,8 +54,4 @@
 		panel = <&dsi_m16t_36_02_0a_dsc_vid
 			&dsi_m16t_36_0d_0b_dsc_vid &dsi_r66451_amoled_video>;
 	};
-};
-
-&battery_charger {
-	qcom,shutdown-voltage = <3350>;
 };

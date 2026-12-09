@@ -20,6 +20,7 @@ properties:
     items:
       - enum:
           - qcom,battery-charger
+          - xiaomi,marble-battery-charger
           - qcom,pmw6100-battery-charger
           - qcom,canoe-battery-charger
           - qcom,x1e80100-battery-charger
