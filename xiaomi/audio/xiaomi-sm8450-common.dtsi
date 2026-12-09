@@ -53,6 +53,13 @@
 	qcom,tert-mi2s-gpios = <&cdc_tert_tdm_gpios>;
 	qcom,tdm-audio-intf = <1>;
 	qcom,ext-disp-audio-rx = <0>;
+	qcom,wcn-bt = <0>;
+	asoc-codec = <&stub_codec>, <&lpass_cdc>,
+		     <&wcd938x_codec>, <&swr_haptics>,
+		     <&wsa883x_0221>, <&wsa883x_0222>;
+	asoc-codec-names = "msm-stub-codec.1", "lpass-cdc",
+			   "wcd938x_codec", "swr-haptics",
+			   "wsa-codec1", "wsa-codec2";
 	qcom,audio-routing =
 		"AMIC1", "Analog Mic1",
 		"AMIC1", "MIC BIAS1",

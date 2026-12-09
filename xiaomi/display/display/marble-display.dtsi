@@ -77,6 +77,7 @@
 
 &dsi_m16t_36_02_0a_dsc_vid {
 	qcom,mdss-dsi-panel-vsync-delay;
+	xiaomi,legacy-dsc-timing;
 	qcom,ulps-enabled;
 	qcom,dsi-select-clocks = "pll_byte_clk0", "pll_dsi_clk0";
 	qcom,mdss-dsi-clk-strength = <0xFF>;
@@ -183,5 +184,6 @@
 };
 
 &mdss_mdp {
+	xiaomi,legacy-backlight-cooling;
 	connectors = <&sde_dsi &smmu_sde_unsec &smmu_sde_sec &sde_wb &sde_rscc>;
 };

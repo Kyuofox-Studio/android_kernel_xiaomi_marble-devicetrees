@@ -25,6 +25,13 @@ properties:
       - qcom,sde-kms
       - qcom,sde-kms-hfi
 
+  xiaomi,legacy-backlight-cooling:
+    type: boolean
+    description: |
+      Select Xiaomi backlight cooling states 1 through 200. The state
+      specifies a fraction of the full brightness cap. State 200 permits
+      full brightness.
+
   qcom,op-label:
     enum: [hwio, hfi, hyp]
     description: Denotes display operation mode for the node.
