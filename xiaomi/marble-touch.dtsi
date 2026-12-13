@@ -63,6 +63,11 @@
 	m16t-touch@0 {
 		status = "okay";
 		compatible = "goodix,gt9916S";
+		goodix,touch-type = "primary";
+		qcom,touch-environment = "pvm";
+		goodix,avdd-microvolt = <3224000>;
+		goodix,extended-ic-info;
+		xiaomi,gesture-commands;
 		reg = <0>;
 		spi-max-frequency = <15000000>;
 		interrupt-parent = <&tlmm>;
