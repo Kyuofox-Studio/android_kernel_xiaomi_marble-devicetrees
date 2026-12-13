@@ -11,3 +11,5 @@ endif
 ifneq "$(wildcard $(vendor)/qcom)" ""
 	subdir-y += qcom
 endif
+
+subdir-y += xiaomi
