@@ -34,3 +34,9 @@ kernel_dtstree(
     ],
     visibility = ["//visibility:public"],
 )
+
+filegroup(
+    name = "marble_dtbo_config",
+    srcs = ["xiaomi/marble_dtbo.config"],
+    visibility = ["//visibility:public"],
+)

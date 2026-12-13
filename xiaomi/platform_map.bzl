@@ -2,6 +2,13 @@ _platform_map = {
     "waipio": {
         "dtb_list": [{"name": "ukee.dtb"}],
         "dtbo_list": [{"name": "marble-sm7475-pm8008-overlay.dtbo"}],
+        "custom_dtbo_img_list": [
+            {
+                "name": "marble",
+                "src": ["marble-sm7475-pm8008-overlay.dtbo"],
+                "config_file": "//vendor/xiaomi/marble-devicetrees:marble_dtbo_config",
+            },
+        ],
     },
 }
 
