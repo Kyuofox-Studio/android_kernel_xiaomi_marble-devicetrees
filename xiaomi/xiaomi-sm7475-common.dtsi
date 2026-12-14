@@ -1,3 +1,4 @@
+#include <dt-bindings/thermal/thermal_qti.h>
 #include "xiaomi-sm8475-common.dtsi"
 
 &pm8350b_haptics {
@@ -7,4 +8,53 @@
 	qcom,lra-f0-max = <180>;
 	qcom,lra-f0-min = <160>;
 	qcom,lra-period-us = <5882>;
+};
+
+&thermal_zones {
+	pm8450-thermal {
+		polling-delay-passive = <100>;
+
+		thermal-sensors = <&pm8450_temp_alarm>;
+
+		trips {
+			pm8450_cpu_trip: trip0 {
+				temperature = <95000>;
+				hysteresis = <0>;
+				type = "passive";
+			};
+
+			trip1 {
+				temperature = <115000>;
+				hysteresis = <0>;
+				type = "hot";
+			};
+		};
+
+		cooling-maps {
+			pm8450_cpu4_freq {
+				trip = <&pm8450_cpu_trip>;
+				cooling-device = <&CPU4 0 THERMAL_NO_LIMIT>;
+			};
+
+			pm8450_cpu5_freq {
+				trip = <&pm8450_cpu_trip>;
+				cooling-device = <&CPU5 0 THERMAL_NO_LIMIT>;
+			};
+
+			pm8450_cpu6_freq {
+				trip = <&pm8450_cpu_trip>;
+				cooling-device = <&CPU6 0 THERMAL_NO_LIMIT>;
+			};
+
+			pm8450_cpu7_freq {
+				trip = <&pm8450_cpu_trip>;
+				cooling-device = <&CPU7 0 THERMAL_NO_LIMIT>;
+			};
+
+			pm8450_apc1 {
+				trip = <&pm8450_cpu_trip>;
+				cooling-device = <&APC1_pause 0 1>;
+			};
+		};
+	};
 };
