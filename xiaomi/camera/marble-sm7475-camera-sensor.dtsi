@@ -2,6 +2,10 @@
 #include <dt-bindings/gpio/gpio.h>
 #include <dt-bindings/msm-camera.h>
 
+&pm8350c_led_flash {
+	status = "okay";
+};
+
 &cci1_active {
 	config {
 		pins = "gpio112", "gpio113";
@@ -493,27 +497,21 @@
 	led_flash_triple_wide: qcom,camera-flash@1 {
 		cell-index = <1>;
 		compatible = "qcom,camera-flash";
-		flash-source = <&pm8350c_flash0 &pm8350c_flash3>;
-		switch-source = <&pm8350c_switch0>;
-		torch-source = <&pm8350c_torch0 &pm8350c_torch3>;
+		leds = <&pm8350c_flash_led0>;
 		status = "ok";
 	};
 
 	led_flash_triple_ultra: qcom,camera-flash@2 {
 		cell-index = <2>;
 		compatible = "qcom,camera-flash";
-		flash-source = <&pm8350c_flash0 &pm8350c_flash3>;
-		switch-source = <&pm8350c_switch0>;
-		torch-source = <&pm8350c_torch0 &pm8350c_torch3>;
+		leds = <&pm8350c_flash_led0>;
 		status = "ok";
 	};
 
 	led_flash_triple_macro: qcom,camera-flash@3 {
 		cell-index = <3>;
 		compatible = "qcom,camera-flash";
-		flash-source = <&pm8350c_flash0 &pm8350c_flash3>;
-		switch-source = <&pm8350c_switch0>;
-		torch-source = <&pm8350c_torch0 &pm8350c_torch3>;
+		leds = <&pm8350c_flash_led0>;
 		status = "ok";
 	};
 
