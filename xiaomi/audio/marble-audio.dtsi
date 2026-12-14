@@ -1,6 +1,10 @@
 #include "xiaomi-sm8450-common.dtsi"
 
 &waipio_snd {
+	/delete-property/ qcom,cdc-dmic01-gpios;
+	/delete-property/ qcom,cdc-dmic23-gpios;
+	/delete-property/ qcom,cdc-dmic45-gpios;
+	/delete-property/ qcom,cdc-dmic67-gpios;
 	/delete-property/ qcom,uart-audio-sw-gpio;
 	qcom,model = "ukee-mtp-snd-card";
 	qcom,msm-mbhc-usbc-audio-supported = <0>;
