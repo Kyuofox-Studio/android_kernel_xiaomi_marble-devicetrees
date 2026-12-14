@@ -27,6 +27,7 @@
 
 &battery_charger {
 	compatible = "xiaomi,marble-battery-charger";
+	qcom,wireless-charging-not-supported;
 	qcom,shutdown-voltage = <3350>;
 };
 
