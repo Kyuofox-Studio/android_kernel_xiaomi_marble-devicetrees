@@ -12,6 +12,47 @@
 	xiaomi,miboard-id = <0xf 0>;
 };
 
+/* These unused PMR735B rails are absent from the RPMh command database. */
+&apps_rsc_drv2 {
+	rpmh-regulator-ldof1 {
+		status = "disabled";
+	};
+
+	rpmh-regulator-ldof2 {
+		status = "disabled";
+	};
+
+	rpmh-regulator-ldof4 {
+		status = "disabled";
+	};
+
+	rpmh-regulator-ldof5 {
+		status = "disabled";
+	};
+
+	rpmh-regulator-ldof6 {
+		status = "disabled";
+	};
+};
+
+/* The AP cannot access PMR735B on SID 5. */
+&spmi_bus {
+	qcom,pmr735b@5 {
+		status = "disabled";
+	};
+};
+
+/* Only PM8008J supplies the camera rails on this board. */
+&qupv3_se5_i2c {
+	pm8008i@8 {
+		status = "disabled";
+	};
+
+	pm8008i@9 {
+		status = "disabled";
+	};
+};
+
 &pm8008j_regulators {
 	vdd_l3_l4-supply = <&BOB>;
 	vdd_l5-supply = <&S1C>;
