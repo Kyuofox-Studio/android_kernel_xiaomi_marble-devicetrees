@@ -25,6 +25,10 @@
 	qcom,wakeup-duration-ms = <100>;
 };
 
+&pm8350b_haptics {
+	xiaomi,hboost-pbs-ack;
+};
+
 &battery_charger {
 	compatible = "xiaomi,marble-battery-charger";
 	qcom,wireless-charging-not-supported;
