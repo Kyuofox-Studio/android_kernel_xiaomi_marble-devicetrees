@@ -40,6 +40,12 @@
 	qcom,iommu-dma = "bypass";
 };
 
+&usb0 {
+	/* Average and peak votes for usb-ddr, usb-ipa and ddr-usb. */
+	qcom,interconnect-values-nom = <1000000 1250000>, <0 2400>, <0 40000>;
+	qcom,interconnect-values-svs = <240000 700000>, <0 2400>, <0 40000>;
+};
+
 &soc {
 	fingerprint_goodix: fingerprint_goodix {
 		compatible = "goodix,fingerprint";
