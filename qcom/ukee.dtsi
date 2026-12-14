@@ -349,6 +349,8 @@
 
 	qfprom_sys: qfprom@0 {
 		compatible = "qcom,qfprom-sys";
+		/* Enable only when a board supplies named NVMEM cells. */
+		status = "disabled";
 	};
 };
 
